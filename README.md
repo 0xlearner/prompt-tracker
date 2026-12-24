@@ -38,3 +38,14 @@ After collecting Google results pages, run `python3 -m prompt_tracker.serp` befo
 ## Data handling
 
 `data/` is never committed. Usernames stay in the bronze table and are not carried further.
+
+## Reports
+
+`docs/` holds two static pages, ready for GitHub Pages (branch `main`, folder `/docs`):
+
+- `docs/index.html`: what people post and search about AI, compared with real ChatGPT chats
+- `docs/actors.html`: price, speed and yield of the scrapers used
+
+`python3 tools/build_reports.py --refresh` pulls new figures and rebuilds both. The written findings, dates and check
+results in `tools/build_reports.py` are fixed text, so review them after a refresh.
+`tools/make_article_charts.py` draws the blog article's charts from the same `docs/data.json`.

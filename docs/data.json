@@ -1,0 +1,749 @@
+{
+ "labelled": [
+  {
+   "source_name": "TikTok",
+   "n": "2356"
+  },
+  {
+   "source_name": "Facebook",
+   "n": "740"
+  },
+  {
+   "source_name": "Reddit",
+   "n": "9803"
+  },
+  {
+   "source_name": "Real ChatGPT chats",
+   "n": "3234"
+  },
+  {
+   "source_name": "Google",
+   "n": "2968"
+  },
+  {
+   "source_name": "Instagram",
+   "n": "3477"
+  }
+ ],
+ "themes": [
+  {
+   "source_name": "Facebook",
+   "theme": "Personal life",
+   "n": "9",
+   "share": "0.015050167224080268"
+  },
+  {
+   "source_name": "Facebook",
+   "theme": "Learning and questions",
+   "n": "38",
+   "share": "0.06354515050167224"
+  },
+  {
+   "source_name": "Facebook",
+   "theme": "Coding and data",
+   "n": "6",
+   "share": "0.010033444816053512"
+  },
+  {
+   "source_name": "Facebook",
+   "theme": "Unclear",
+   "n": "5",
+   "share": "0.008361204013377926"
+  },
+  {
+   "source_name": "Facebook",
+   "theme": "Prompting tips",
+   "n": "29",
+   "share": "0.048494983277591976"
+  },
+  {
+   "source_name": "Facebook",
+   "theme": "Video",
+   "n": "18",
+   "share": "0.030100334448160536"
+  },
+  {
+   "source_name": "Facebook",
+   "theme": "Work and selling",
+   "n": "164",
+   "share": "0.27424749163879597"
+  },
+  {
+   "source_name": "Facebook",
+   "theme": "Writing and language",
+   "n": "14",
+   "share": "0.023411371237458192"
+  },
+  {
+   "source_name": "Facebook",
+   "theme": "Images and design",
+   "n": "315",
+   "share": "0.5267558528428093"
+  },
+  {
+   "source_name": "Google",
+   "theme": "Video",
+   "n": "160",
+   "share": "0.05822416302765648"
+  },
+  {
+   "source_name": "Google",
+   "theme": "Work and selling",
+   "n": "564",
+   "share": "0.2052401746724891"
+  },
+  {
+   "source_name": "Google",
+   "theme": "Unclear",
+   "n": "73",
+   "share": "0.026564774381368266"
+  },
+  {
+   "source_name": "Google",
+   "theme": "Learning and questions",
+   "n": "352",
+   "share": "0.12809315866084425"
+  },
+  {
+   "source_name": "Google",
+   "theme": "Images and design",
+   "n": "599",
+   "share": "0.21797671033478894"
+  },
+  {
+   "source_name": "Google",
+   "theme": "Coding and data",
+   "n": "197",
+   "share": "0.07168850072780204"
+  },
+  {
+   "source_name": "Google",
+   "theme": "Prompting tips",
+   "n": "435",
+   "share": "0.15829694323144106"
+  },
+  {
+   "source_name": "Google",
+   "theme": "Personal life",
+   "n": "108",
+   "share": "0.039301310043668124"
+  },
+  {
+   "source_name": "Google",
+   "theme": "Writing and language",
+   "n": "260",
+   "share": "0.09461426491994178"
+  },
+  {
+   "source_name": "Instagram",
+   "theme": "Images and design",
+   "n": "465",
+   "share": "0.24320083682008367"
+  },
+  {
+   "source_name": "Instagram",
+   "theme": "Video",
+   "n": "207",
+   "share": "0.10826359832635983"
+  },
+  {
+   "source_name": "Instagram",
+   "theme": "Prompting tips",
+   "n": "304",
+   "share": "0.1589958158995816"
+  },
+  {
+   "source_name": "Instagram",
+   "theme": "Learning and questions",
+   "n": "76",
+   "share": "0.0397489539748954"
+  },
+  {
+   "source_name": "Instagram",
+   "theme": "Personal life",
+   "n": "10",
+   "share": "0.005230125523012552"
+  },
+  {
+   "source_name": "Instagram",
+   "theme": "Unclear",
+   "n": "15",
+   "share": "0.007845188284518828"
+  },
+  {
+   "source_name": "Instagram",
+   "theme": "Writing and language",
+   "n": "12",
+   "share": "0.006276150627615063"
+  },
+  {
+   "source_name": "Instagram",
+   "theme": "Work and selling",
+   "n": "732",
+   "share": "0.38284518828451886"
+  },
+  {
+   "source_name": "Instagram",
+   "theme": "Coding and data",
+   "n": "91",
+   "share": "0.047594142259414225"
+  },
+  {
+   "source_name": "Real ChatGPT chats",
+   "theme": "Images and design",
+   "n": "75",
+   "share": "0.023191094619666047"
+  },
+  {
+   "source_name": "Real ChatGPT chats",
+   "theme": "Prompting tips",
+   "n": "11",
+   "share": "0.003401360544217687"
+  },
+  {
+   "source_name": "Real ChatGPT chats",
+   "theme": "Personal life",
+   "n": "212",
+   "share": "0.0655534941249227"
+  },
+  {
+   "source_name": "Real ChatGPT chats",
+   "theme": "Learning and questions",
+   "n": "1089",
+   "share": "0.336734693877551"
+  },
+  {
+   "source_name": "Real ChatGPT chats",
+   "theme": "Unclear",
+   "n": "22",
+   "share": "0.006802721088435374"
+  },
+  {
+   "source_name": "Real ChatGPT chats",
+   "theme": "Work and selling",
+   "n": "470",
+   "share": "0.1453308596165739"
+  },
+  {
+   "source_name": "Real ChatGPT chats",
+   "theme": "Coding and data",
+   "n": "602",
+   "share": "0.18614718614718614"
+  },
+  {
+   "source_name": "Real ChatGPT chats",
+   "theme": "Video",
+   "n": "14",
+   "share": "0.004329004329004329"
+  },
+  {
+   "source_name": "Real ChatGPT chats",
+   "theme": "Writing and language",
+   "n": "739",
+   "share": "0.22850958565244278"
+  },
+  {
+   "source_name": "Reddit",
+   "theme": "Prompting tips",
+   "n": "408",
+   "share": "0.09308692676249145"
+  },
+  {
+   "source_name": "Reddit",
+   "theme": "Writing and language",
+   "n": "217",
+   "share": "0.04950946840063883"
+  },
+  {
+   "source_name": "Reddit",
+   "theme": "Learning and questions",
+   "n": "432",
+   "share": "0.09856262833675565"
+  },
+  {
+   "source_name": "Reddit",
+   "theme": "Unclear",
+   "n": "12",
+   "share": "0.0027378507871321013"
+  },
+  {
+   "source_name": "Reddit",
+   "theme": "Video",
+   "n": "563",
+   "share": "0.12845083276294775"
+  },
+  {
+   "source_name": "Reddit",
+   "theme": "Images and design",
+   "n": "680",
+   "share": "0.15514487793748574"
+  },
+  {
+   "source_name": "Reddit",
+   "theme": "Work and selling",
+   "n": "1076",
+   "share": "0.2454939539128451"
+  },
+  {
+   "source_name": "Reddit",
+   "theme": "Coding and data",
+   "n": "795",
+   "share": "0.18138261464750172"
+  },
+  {
+   "source_name": "Reddit",
+   "theme": "Personal life",
+   "n": "200",
+   "share": "0.04563084645220169"
+  },
+  {
+   "source_name": "TikTok",
+   "theme": "Coding and data",
+   "n": "43",
+   "share": "0.05858310626702997"
+  },
+  {
+   "source_name": "TikTok",
+   "theme": "Personal life",
+   "n": "14",
+   "share": "0.01907356948228883"
+  },
+  {
+   "source_name": "TikTok",
+   "theme": "Prompting tips",
+   "n": "137",
+   "share": "0.18664850136239783"
+  },
+  {
+   "source_name": "TikTok",
+   "theme": "Unclear",
+   "n": "8",
+   "share": "0.010899182561307902"
+  },
+  {
+   "source_name": "TikTok",
+   "theme": "Work and selling",
+   "n": "213",
+   "share": "0.2901907356948229"
+  },
+  {
+   "source_name": "TikTok",
+   "theme": "Video",
+   "n": "112",
+   "share": "0.15258855585831063"
+  },
+  {
+   "source_name": "TikTok",
+   "theme": "Writing and language",
+   "n": "6",
+   "share": "0.008174386920980926"
+  },
+  {
+   "source_name": "TikTok",
+   "theme": "Images and design",
+   "n": "158",
+   "share": "0.21525885558583105"
+  },
+  {
+   "source_name": "TikTok",
+   "theme": "Learning and questions",
+   "n": "43",
+   "share": "0.05858310626702997"
+  }
+ ],
+ "visual": [
+  {
+   "source_name": "TikTok",
+   "n": "92",
+   "visual_share": "0.2391304347826087",
+   "unclear_share": "0.43478260869565216"
+  },
+  {
+   "source_name": "Reddit",
+   "n": "453",
+   "visual_share": "0.06622516556291391",
+   "unclear_share": "0.052980132450331126"
+  },
+  {
+   "source_name": "Real ChatGPT chats",
+   "n": "3234",
+   "visual_share": "0.0191713048855906",
+   "unclear_share": "0.023809523809523808"
+  },
+  {
+   "source_name": "Google",
+   "n": "356",
+   "visual_share": "0.2303370786516854",
+   "unclear_share": "0.12359550561797752"
+  },
+  {
+   "source_name": "Instagram",
+   "n": "318",
+   "visual_share": "0.1918238993710692",
+   "unclear_share": "0.4968553459119497"
+  }
+ ],
+ "tools": [
+  {
+   "source_name": "Reddit",
+   "tool": "DeepSeek",
+   "posts": "15"
+  },
+  {
+   "source_name": "Instagram",
+   "tool": "Midjourney",
+   "posts": "8"
+  },
+  {
+   "source_name": "Instagram",
+   "tool": "DeepSeek",
+   "posts": "2"
+  },
+  {
+   "source_name": "Instagram",
+   "tool": "Claude",
+   "posts": "34"
+  },
+  {
+   "source_name": "Instagram",
+   "tool": "Grok",
+   "posts": "4"
+  },
+  {
+   "source_name": "Instagram",
+   "tool": "ChatGPT",
+   "posts": "143"
+  },
+  {
+   "source_name": "Instagram",
+   "tool": "Perplexity",
+   "posts": "1"
+  },
+  {
+   "source_name": "Reddit",
+   "tool": "Copilot",
+   "posts": "20"
+  },
+  {
+   "source_name": "Reddit",
+   "tool": "Gemini",
+   "posts": "208"
+  },
+  {
+   "source_name": "Reddit",
+   "tool": "Midjourney",
+   "posts": "29"
+  },
+  {
+   "source_name": "Reddit",
+   "tool": "Perplexity",
+   "posts": "20"
+  },
+  {
+   "source_name": "Reddit",
+   "tool": "ChatGPT",
+   "posts": "590"
+  },
+  {
+   "source_name": "Instagram",
+   "tool": "Gemini",
+   "posts": "94"
+  },
+  {
+   "source_name": "Reddit",
+   "tool": "Claude",
+   "posts": "382"
+  },
+  {
+   "source_name": "Reddit",
+   "tool": "Grok",
+   "posts": "35"
+  }
+ ],
+ "related": [
+  {
+   "phrase": "gemini prompts for image editing",
+   "n": "6"
+  },
+  {
+   "phrase": "gemini prompt generator",
+   "n": "5"
+  },
+  {
+   "phrase": "Prompt for Gemini AI girl",
+   "n": "4"
+  },
+  {
+   "phrase": "chatgpt prompts for photos",
+   "n": "4"
+  },
+  {
+   "phrase": "copilot prompts for outlook",
+   "n": "4"
+  },
+  {
+   "phrase": "grok prompts for images",
+   "n": "4"
+  },
+  {
+   "phrase": "grok prompts for uploaded images",
+   "n": "4"
+  },
+  {
+   "phrase": "grok prompts for video",
+   "n": "4"
+  },
+  {
+   "phrase": "nano banana prompts for men",
+   "n": "4"
+  },
+  {
+   "phrase": "nano banana prompts for photo editing",
+   "n": "4"
+  },
+  {
+   "phrase": "nano banana prompts to enhance image quality",
+   "n": "4"
+  },
+  {
+   "phrase": "Grok AI",
+   "n": "3"
+  }
+ ],
+ "runs": [
+  {
+   "actor": "instagram-scraper",
+   "job": "instagram",
+   "phase": "pilot",
+   "items": 348,
+   "secs": 26,
+   "list_price_usd": 0.1402,
+   "ok": true
+  },
+  {
+   "actor": "chromint-mcp",
+   "job": "google",
+   "phase": "pilot",
+   "items": 50,
+   "secs": 79,
+   "list_price_usd": 0.075,
+   "ok": true
+  },
+  {
+   "actor": "facebook-scraper",
+   "job": "facebook",
+   "phase": "pilot",
+   "items": 300,
+   "secs": 141,
+   "list_price_usd": 0.451,
+   "ok": true
+  },
+  {
+   "actor": "reddit-scraper",
+   "job": "reddit",
+   "phase": "pilot",
+   "items": 689,
+   "secs": 156,
+   "list_price_usd": 0.483,
+   "ok": true
+  },
+  {
+   "actor": "tiktok-scraper",
+   "job": "tiktok",
+   "phase": "pilot",
+   "items": 166,
+   "secs": 175,
+   "list_price_usd": 0.03088,
+   "ok": true
+  },
+  {
+   "actor": "instagram-scraper",
+   "job": "instagram_task",
+   "phase": "full",
+   "items": 1185,
+   "secs": 50,
+   "list_price_usd": 0.475,
+   "ok": true
+  },
+  {
+   "actor": "instagram-scraper",
+   "job": "instagram_engine",
+   "phase": "full",
+   "items": 2445,
+   "secs": 114,
+   "list_price_usd": 0.979,
+   "ok": true
+  },
+  {
+   "actor": "chromint-mcp",
+   "job": "google_serp_task",
+   "phase": "full",
+   "items": 40,
+   "secs": 157,
+   "list_price_usd": 0.06,
+   "ok": true
+  },
+  {
+   "actor": "reddit-scraper",
+   "job": "reddit_comments_task",
+   "phase": "full",
+   "items": 1833,
+   "secs": 148,
+   "list_price_usd": 0.7342,
+   "ok": true
+  },
+  {
+   "actor": "chromint-mcp",
+   "job": "google_serp_engine_1",
+   "phase": "full",
+   "items": 40,
+   "secs": 213,
+   "list_price_usd": 0.06,
+   "ok": true
+  },
+  {
+   "actor": "chromint-mcp",
+   "job": "google_serp_engine_2",
+   "phase": "full",
+   "items": 40,
+   "secs": 253,
+   "list_price_usd": 0.0585,
+   "ok": true
+  },
+  {
+   "actor": "reddit-scraper",
+   "job": "reddit_comments_engine",
+   "phase": "full",
+   "items": 3235,
+   "secs": 301,
+   "list_price_usd": 1.295,
+   "ok": true
+  },
+  {
+   "actor": "chromint-mcp",
+   "job": "google_suggest",
+   "phase": "full",
+   "items": 310,
+   "secs": 372,
+   "list_price_usd": 0.465,
+   "ok": true
+  },
+  {
+   "actor": "facebook-scraper",
+   "job": "facebook",
+   "phase": "full",
+   "items": 974,
+   "secs": 452,
+   "list_price_usd": 1.462,
+   "ok": true
+  },
+  {
+   "actor": "reddit-scraper",
+   "job": "reddit_posts_task",
+   "phase": "full",
+   "items": 2214,
+   "secs": 472,
+   "list_price_usd": 2.215,
+   "ok": true
+  },
+  {
+   "actor": "chromint-browser-worker",
+   "job": "browser_worker",
+   "phase": "full",
+   "items": 0,
+   "secs": 42,
+   "list_price_usd": 0.025,
+   "ok": true
+  },
+  {
+   "actor": "chromint-browser-worker",
+   "job": "browser_worker",
+   "phase": "full",
+   "items": 0,
+   "secs": 41,
+   "list_price_usd": 0.025,
+   "ok": true
+  },
+  {
+   "actor": "chromint-browser-worker",
+   "job": "browser_worker",
+   "phase": "full",
+   "items": 0,
+   "secs": 100,
+   "list_price_usd": 0.025,
+   "ok": true
+  },
+  {
+   "actor": "chromint-browser-worker",
+   "job": "browser_worker",
+   "phase": "full",
+   "items": 0,
+   "secs": 93,
+   "list_price_usd": 0.0,
+   "ok": true
+  },
+  {
+   "actor": "reddit-scraper",
+   "job": "reddit_posts_engine",
+   "phase": "full",
+   "items": 3029,
+   "secs": 804,
+   "list_price_usd": 3.03,
+   "ok": true
+  },
+  {
+   "actor": "tiktok-scraper",
+   "job": "tiktok_task",
+   "phase": "full",
+   "items": 1560,
+   "secs": 1031,
+   "list_price_usd": 0.2818,
+   "ok": true
+  },
+  {
+   "actor": "tiktok-scraper",
+   "job": "tiktok_engine_4",
+   "phase": "full",
+   "items": 3,
+   "secs": 65,
+   "list_price_usd": 0.00154,
+   "ok": true
+  },
+  {
+   "actor": "tiktok-scraper",
+   "job": "tiktok_engine_3",
+   "phase": "full",
+   "items": 28,
+   "secs": 90,
+   "list_price_usd": 0.00604,
+   "ok": true
+  },
+  {
+   "actor": "tiktok-scraper",
+   "job": "tiktok_engine_2",
+   "phase": "full",
+   "items": 56,
+   "secs": 137,
+   "list_price_usd": 0.01108,
+   "ok": true
+  },
+  {
+   "actor": "tiktok-scraper",
+   "job": "tiktok_engine_1",
+   "phase": "full",
+   "items": 73,
+   "secs": 143,
+   "list_price_usd": 0.01414,
+   "ok": true
+  },
+  {
+   "actor": "tiktok-scraper",
+   "job": "tiktok_engine",
+   "phase": "full",
+   "items": 775,
+   "secs": 615,
+   "list_price_usd": 0.1405,
+   "ok": true
+  }
+ ]
+}
