@@ -11,6 +11,7 @@ from prompt_tracker.sql import statements
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from bait import is_bait  # noqa: E402
+from check_labels import compare  # noqa: E402
 
 
 class Core(unittest.TestCase):
@@ -19,6 +20,12 @@ class Core(unittest.TestCase):
             self.assertTrue(is_bait(text), text)
         for text in ("Leave a comment and I'll share more", 'Someone will comment "wow" on this', "Type your idea and get a video"):
             self.assertFalse(is_bait(text), text)
+
+    def test_label_check_counts_only_finished_answers(self):
+        key = {i: {"source": "Google", "theme": "Video", "make": m} for i, m in zip("abc", ("image", "code", "text"))}
+        out, misses = compare(key, {"a": {"theme": "Video", "make": "video"}, "b": {"theme": "Unclear", "make": "unclear"}, "c": {"theme": "Video"}})
+        self.assertEqual((out["theme"]["All"], out["make"]["Google"]), ([1, 2], [1, 2]))
+        self.assertIn(("make", "something else", "can't tell"), misses)
 
     def budget(self):
         return Budget(Path(tempfile.mkdtemp()) / "l.jsonl", 10, {"meta": 3})

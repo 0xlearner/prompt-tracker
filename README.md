@@ -33,6 +33,16 @@ python3 tools/make_dashboard.py                                 # dashboards/pro
 After collecting Google results pages, run `python3 -m prompt_tracker.serp` before uploading: it extracts
 "People also ask" and "People also search for". Set `"enabled": false` on a source to skip it.
 
+## Check the labels by hand
+
+```bash
+python3 tools/check_labels.py sample   # once: 200 random texts, 40 per source
+python3 tools/check_labels.py          # answer at http://127.0.0.1:8765, with the AI's labels hidden
+python3 tools/check_labels.py score    # agreement per source, and the most common mismatches
+```
+
+If agreement is low, change the prompt in `sql/02_classify.sql.tmpl`, relabel, and check a new sample, not the same one.
+
 ## Budget
 
 `config/*.json` holds the caps. Each run is reserved at its maximum before launch and settled in

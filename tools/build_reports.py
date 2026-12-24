@@ -107,8 +107,8 @@ th{font-weight:600;font-size:14px;vertical-align:bottom}td.n,th.n{text-align:rig
 .heat td{text-align:center;border:2px solid var(--card);border-radius:5px}.heat th{border:0}.heat th.n{text-align:center}
 .bars{display:grid;grid-template-columns:minmax(110px,max-content) 1fr;gap:10px 14px;align-items:center;font-size:15px}
 .bar{display:flex;align-items:center;gap:8px;min-width:0}.bar i{display:block;flex:none;height:18px;border-radius:0 4px 4px 0;background:var(--s1);min-width:2px}
-.bar i.b{background:var(--s2)}.bar i.g{background:var(--s0)}.bar i+i{margin-left:-6px;border-radius:0 4px 4px 0}.bar span{line-height:1.3}.bar b{white-space:nowrap}.bar small{color:var(--mute)}
-.key{display:flex;gap:18px;font-size:14px;margin-bottom:12px}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.bar i.b{background:var(--s2)}.bar i.g{background:var(--s0)}.bar i+i{margin-left:-6px}.bar span{line-height:1.3}.bar b{white-space:nowrap}.bar small{color:var(--mute)}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;margin-bottom:12px}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 li{margin:6px 0;max-width:68ch}[title]{cursor:default}
 .big{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}.big b{font-size:52px;line-height:1.1;letter-spacing:-.03em}.big span{flex:1 1 260px}
 .guess output{font-size:32px;font-weight:700;display:block}.guess input{width:100%;accent-color:var(--s1);height:32px}
@@ -140,10 +140,11 @@ def trends(d):
         (lambda s, k: f'<td title="{e(src)}: {k:,} texts" style="background:color-mix(in srgb,var(--s1) {s / top * 65:.0f}%,var(--card))">{pct(s)}</td>')(
             *share.get((src, t), (0, 0))) for src in SOURCES) + "</tr>" for t in THEMES)
     base = {s: sum(k for (a, _), (_, k) in share.items() if a == s) for s in SOURCES}
-    vis = sorted(((r["source_name"], float(r["visual_share"]), int(r["n"])) for r in d["visual"] if r["source_name"] != "Facebook"),
+    vis = sorted(((r["source_name"], float(r["visual_share"]), int(r["n"]), float(r["unclear_share"])) for r in d["visual"] if r["source_name"] != "Facebook"),
                  key=lambda x: -x[1])
-    vbars = "".join(f"<div>{e(s)}</div>" + bar(p / 0.36 * 62, f"<b>{p:.0%}</b> <small>range {wilson(p, k)[0]:.0%}–{wilson(p, k)[1]:.0%}, {k:,} texts</small>",
-                                               "b" if s == REAL else "", f"{s}: {p:.1%} of {k:,}") for s, p, k in vis)
+    vbars = "".join(f"<div>{e(s)}</div><div class=bar title=\"{e(s)}: {p:.1%} picture or video, {u:.1%} can't tell, of {k:,}\"><i class='{'b' if s == REAL else ''}' style='width:{p * 80:.1f}%'></i>"
+                    f"<i class=g style='width:{u * 80:.1f}%'></i><span><b>{p:.0%}</b> <small>+ {u:.0%} can't tell</small></span></div>" for s, p, k, u in vis)
+    vrange = "; ".join(f"{s} {wilson(p, k)[0]:.0%}–{wilson(p, k)[1]:.0%} ({k:,} texts)" for s, p, k, _ in vis)
     tools = {}
     for r in d["tools"]:
         tools.setdefault(r["tool"], {})[r["source_name"]] = int(r["posts"])
@@ -154,7 +155,7 @@ def trends(d):
     rel = "".join(f"<tr><td>{e(r['phrase'])}</td><td class=n>{r['n']}</td></tr>" for r in d["related"])
     total = sum(n.values())
     rs = lambda t: share[(REAL, t)][0]
-    seen = {s: p for s, p, _ in vis}
+    seen = {s: p for s, p, *_ in vis}
     b = {r["source_name"]: r for r in d["bait"]}
     ig, tt = b["Instagram"], b["TikTok"]
     full = next(int(r["full"]) / int(r["n"]) for r in d["full_prompt"] if r["source_name"] == "Instagram")
@@ -181,8 +182,10 @@ def trends(d):
 <div class="card guess" id=guess hidden><h3><label for=g>Take a guess: out of 100 real ChatGPT chats, how many ask for a picture or a video?</label></h3>
 <output id=gv for=g>25</output><input id=g type=range min=0 max=100 value=25><p><button type=button id=gb>Show me</button></p><p id=ga role=status></p></div>
 <h2>1. What people show off</h2>
-<div class=card><h3>Share about making a picture or video, ChatGPT only</h3><p class=note>Limited to searches that named ChatGPT, so image tools like Midjourney can't tip the result. "Range" is the 95% sampling range.</p><div class=bars>{vbars}</div></div>
-<p>Judging by posts and searches, AI looks far more visual than it is in real chats. Expect the true gap to differ from this one: the chats are older and mostly text, which lowers their number, and some posts don't say what they're making, which lowers theirs.</p>
+<div class=card><h3>Share about making a picture or video, ChatGPT only</h3><p class=note>Limited to searches that named ChatGPT, so image tools like Midjourney can't tip the result.</p>
+<div class=key><span><i style="background:var(--s1)"></i>Picture or video</span><span><i style="background:var(--s2)"></i>Same, in real chats</span><span><i style="background:var(--s0)"></i>Can't tell from the text</span></div>
+<div class=bars>{vbars}</div><p class=note style="margin:14px 0 0">95% sampling ranges for picture or video: {vrange}.</p></div>
+<p>Judging by posts and searches, AI looks far more visual than it is in real chats. Expect the true gap to differ from this one: the chats are older and mostly text, which lowers their number, and many captions don't say what they're making, which lowers theirs. On Instagram that's half of them.</p>
 <h3>"Comment PROMPT and I'll send it"</h3>
 <div class="card big"><b>{ig['bait'] / ig['posts']:.0%}</b><span>of the Instagram captions I collected ask you to comment a word to be sent something: a prompt, a guide or a link. That's {ig['bait']:,} of {ig['posts']:,} posts, from {ig['bait_accounts']} different accounts. On TikTok it was {tt['bait'] / tt['posts']:.0%}.</span></div>
 <p>The prompt itself is much rarer. Only about {full:.0%} of Instagram posts about using AI had a full prompt in the caption, going by the AI labels. Some may put it in the picture or the comments, which I didn't read.</p>
