@@ -1,0 +1,38 @@
+{
+  "phase": "pilot",
+  "total_usd": 28,
+  "group_caps": {"meta": 10},
+  "engines": ["ChatGPT", "Gemini", "Claude", "Midjourney", "DeepSeek", "Grok", "Copilot", "Sora", "Veo 3", "Nano Banana"],
+  "sources": {
+    "reddit": {
+      "actor": "nextgensda/reddit-scraper", "group": "reddit", "max_usd": 1.0,
+      "input": {"searches": ["{engine} prompt"], "searchFor": ["posts", "comments"], "searchSort": "relevance",
+                "timeframe": "year", "maxItemsPerSource": 35, "maxItems": 700}
+    },
+    "tiktok": {
+      "actor": "nextgensda/tiktok-scraper", "group": "tiktok", "max_usd": 0.5,
+      "input": {"searches": ["{engine} prompt"], "maxItemsPerSearch": 50, "maxItems": 500, "searchVariants": 0}
+    },
+    "instagram": {
+      "actor": "nextgensda/instagram-scraper", "group": "meta", "max_usd": 0.5,
+      "input": {"topics": ["{engine} prompt"], "contentType": "posts", "maxPostsPerSource": 50,
+                "includeProfiles": false, "maxItems": 500}
+    },
+    "facebook": {
+      "actor": "nextgensda/facebook-scraper", "group": "meta", "max_usd": 1.0,
+      "input": {"pages": ["AIPromptCopyPaste", "thetipseason", "PromptPlumOfficial", "promptseen", "promptsideas",
+                          "aiprompthackers", "maverickgpt", "promptigopage", "openaiChatgptprompts", "SnackPrompt"],
+                "maxPostsPerPage": 50, "postsSince": "2025-12-24", "includePageDetails": false, "maxItems": 500}
+    },
+    "google": {
+      "actor": "nextgensda/chromint-mcp", "group": "google", "max_usd": 0.5,
+      "input": {"mode": "fetch", "format": "json", "proxy": "datacenter", "country": "US",
+                "urls": ["https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q={engine_q}+prompt",
+                         "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q={engine_q}+prompts+for",
+                         "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q=how+to+use+{engine_q}+for",
+                         "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q={engine_q}+prompt+to",
+                         "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q=can+{engine_q}"]}
+    },
+    "wildchat": {"dataset": "allenai/WildChat-4.8M", "total_rows": 3199860, "pages": 10, "page_size": 50, "seed": 7}
+  }
+}

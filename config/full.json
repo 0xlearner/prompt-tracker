@@ -1,0 +1,386 @@
+{
+ "phase": "full",
+ "total_usd": 20.18,
+ "group_caps": {
+  "meta": 6.04
+ },
+ "engines": [
+  "ChatGPT",
+  "Gemini",
+  "Claude",
+  "Midjourney",
+  "DeepSeek",
+  "Grok",
+  "Copilot",
+  "Sora",
+  "Veo 3",
+  "Nano Banana"
+ ],
+ "tasks": [
+  "Amazon listing",
+  "Etsy product description",
+  "jewelry product photo",
+  "product photography",
+  "social media caption",
+  "ad copy",
+  "SEO blog post",
+  "email writing",
+  "resume and cover letter",
+  "job interview",
+  "business plan",
+  "meeting notes",
+  "spreadsheet formula",
+  "coding",
+  "data analysis",
+  "story writing",
+  "book writing",
+  "screenplay",
+  "essay writing",
+  "study guide",
+  "lesson plan",
+  "language translation",
+  "portrait photo",
+  "couple photo",
+  "headshot",
+  "logo design",
+  "poster design",
+  "anime art",
+  "tattoo design",
+  "interior design",
+  "cinematic video",
+  "product video",
+  "music and lyrics",
+  "roleplay character",
+  "fitness plan",
+  "meal plan",
+  "travel planning",
+  "relationship advice",
+  "budgeting",
+  "stock trading"
+ ],
+ "sources": {
+  "reddit_posts_engine": {
+   "source": "reddit",
+   "arm": "engine",
+   "actor": "nextgensda/reddit-scraper",
+   "group": "reddit",
+   "max_usd": 5.6,
+   "timeout_s": 3600,
+   "input": {
+    "searches": [
+     "{engine} prompt",
+     "{engine} prompts for work",
+     "{engine} prompts for business",
+     "{engine} prompts for beginners",
+     "best {engine} prompts",
+     "how I use {engine}",
+     "{engine} tips",
+     "{engine} prompt that works"
+    ],
+    "searchFor": [
+     "posts"
+    ],
+    "searchSort": "relevance",
+    "timeframe": "year",
+    "maxItemsPerSource": 70,
+    "maxItems": 5550
+   }
+  },
+  "reddit_posts_task": {
+   "source": "reddit",
+   "arm": "task",
+   "actor": "nextgensda/reddit-scraper",
+   "group": "reddit",
+   "max_usd": 2.4,
+   "timeout_s": 3600,
+   "input": {
+    "searches": [
+     "{task} prompt"
+    ],
+    "searchFor": [
+     "posts"
+    ],
+    "searchSort": "relevance",
+    "timeframe": "year",
+    "maxItemsPerSource": 60,
+    "maxItems": 2350
+   }
+  },
+  "reddit_comments_engine": {
+   "source": "reddit",
+   "arm": "engine",
+   "actor": "nextgensda/reddit-scraper",
+   "group": "reddit",
+   "max_usd": 1.6,
+   "timeout_s": 3600,
+   "input": {
+    "searches": [
+     "{engine} prompt",
+     "{engine} prompts for work",
+     "{engine} prompts for business",
+     "{engine} prompts for beginners",
+     "best {engine} prompts",
+     "how I use {engine}",
+     "{engine} tips",
+     "{engine} prompt that works"
+    ],
+    "searchFor": [
+     "comments"
+    ],
+    "searchSort": "relevance",
+    "timeframe": "year",
+    "maxItemsPerSource": 50,
+    "maxItems": 3900
+   }
+  },
+  "reddit_comments_task": {
+   "source": "reddit",
+   "arm": "task",
+   "actor": "nextgensda/reddit-scraper",
+   "group": "reddit",
+   "max_usd": 0.8,
+   "timeout_s": 3600,
+   "input": {
+    "searches": [
+     "{task} AI prompt"
+    ],
+    "searchFor": [
+     "comments"
+    ],
+    "searchSort": "relevance",
+    "timeframe": "year",
+    "maxItemsPerSource": 50,
+    "maxItems": 1950
+   }
+  },
+  "tiktok_task": {
+   "source": "tiktok",
+   "arm": "task",
+   "actor": "nextgensda/tiktok-scraper",
+   "group": "tiktok",
+   "max_usd": 0.5,
+   "timeout_s": 3600,
+   "input": {
+    "searches": [
+     "{task} AI prompt",
+     "ChatGPT {task}"
+    ],
+    "maxItemsPerSearch": 40,
+    "maxItems": 2500,
+    "searchVariants": 2
+   }
+  },
+  "instagram_engine": {
+   "source": "instagram",
+   "arm": "engine",
+   "actor": "nextgensda/instagram-scraper",
+   "group": "meta",
+   "max_usd": 2.4,
+   "timeout_s": 3600,
+   "input": {
+    "topics": [
+     "{engine} prompt",
+     "{engine} prompts for work",
+     "{engine} prompts for business",
+     "{engine} prompts for beginners",
+     "best {engine} prompts",
+     "how I use {engine}",
+     "{engine} tips",
+     "{engine} prompt that works",
+     "{engine} prompt ideas",
+     "{engine} tutorial",
+     "{engine} ai",
+     "{engine} prompts",
+     "{engine} tricks",
+     "{engine} prompt free",
+     "learn {engine}"
+    ],
+    "contentType": "posts",
+    "maxPostsPerSource": 40,
+    "includeProfiles": false,
+    "maxItems": 5900
+   }
+  },
+  "instagram_task": {
+   "source": "instagram",
+   "arm": "task",
+   "actor": "nextgensda/instagram-scraper",
+   "group": "meta",
+   "max_usd": 0.8,
+   "timeout_s": 3600,
+   "input": {
+    "topics": [
+     "{task} ai prompt",
+     "ai {task}"
+    ],
+    "contentType": "posts",
+    "maxPostsPerSource": 40,
+    "includeProfiles": false,
+    "maxItems": 1950
+   }
+  },
+  "facebook": {
+   "arm": "page",
+   "actor": "nextgensda/facebook-scraper",
+   "group": "meta",
+   "max_usd": 2.2,
+   "timeout_s": 3600,
+   "input": {
+    "pages": [
+     "AIPromptCopyPaste",
+     "maverickgpt",
+     "aiprompthackers",
+     "thetipseason",
+     "promptseen",
+     "PromptPlumOfficial",
+     "FreeAIPromptsForGemini",
+     "Editifyhub01",
+     "chetaneditsofficial",
+     "aiprompt555",
+     "neoprompt",
+     "promptcombo",
+     "scaleprompts",
+     "Prompts.genius",
+     "promptas.lt"
+    ],
+    "maxPostsPerPage": 120,
+    "postsSince": "2025-12-24",
+    "includePageDetails": false,
+    "maxItems": 1450
+   }
+  },
+  "google_suggest": {
+   "source": "google",
+   "actor": "nextgensda/chromint-mcp",
+   "group": "google",
+   "max_usd": 0.6,
+   "timeout_s": 3000,
+   "input": {
+    "mode": "fetch",
+    "format": "json",
+    "proxy": "datacenter",
+    "country": "US",
+    "urls": [
+     "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q={engine_q}+prompts+for+a",
+     "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q={engine_q}+prompts+for+b",
+     "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q={engine_q}+prompts+for+c",
+     "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q={engine_q}+prompts+for+d",
+     "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q={engine_q}+prompts+for+e",
+     "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q={engine_q}+prompts+for+f",
+     "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q={engine_q}+prompts+for+g",
+     "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q={engine_q}+prompts+for+h",
+     "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q={engine_q}+prompts+for+i",
+     "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q={engine_q}+prompts+for+j",
+     "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q={engine_q}+prompts+for+k",
+     "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q={engine_q}+prompts+for+l",
+     "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q={engine_q}+prompts+for+m",
+     "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q={engine_q}+prompts+for+n",
+     "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q={engine_q}+prompts+for+o",
+     "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q={engine_q}+prompts+for+p",
+     "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q={engine_q}+prompts+for+q",
+     "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q={engine_q}+prompts+for+r",
+     "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q={engine_q}+prompts+for+s",
+     "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q={engine_q}+prompts+for+t",
+     "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q={engine_q}+prompts+for+u",
+     "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q={engine_q}+prompts+for+v",
+     "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q={engine_q}+prompts+for+w",
+     "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q={engine_q}+prompts+for+x",
+     "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q={engine_q}+prompts+for+y",
+     "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q={engine_q}+prompts+for+z",
+     "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q=how+to+use+{engine_q}+to",
+     "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q=how+to+use+{engine_q}+for",
+     "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q=can+{engine_q}",
+     "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q={engine_q}+for",
+     "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q=use+{engine_q}+to"
+    ]
+   }
+  },
+  "wildchat": {
+   "dataset": "allenai/WildChat-4.8M",
+   "total_rows": 3199860,
+   "pages": 120,
+   "page_size": 50,
+   "seed": 11
+  },
+  "google_serp_engine_1": {
+   "source": "google_serp",
+   "arm": "engine",
+   "actor": "nextgensda/chromint-mcp",
+   "group": "google",
+   "max_usd": 0.5,
+   "timeout_s": 3600,
+   "input": {
+    "mode": "auto",
+    "format": "markdown",
+    "proxy": "residential",
+    "country": "US",
+    "maxChars": 200000,
+    "urls": [
+     "https://www.google.com/search?hl=en&gl=us&q={engine_q}+prompts",
+     "https://www.google.com/search?hl=en&gl=us&q=best+{engine_q}+prompts",
+     "https://www.google.com/search?hl=en&gl=us&q={engine_q}+prompts+for+work",
+     "https://www.google.com/search?hl=en&gl=us&q=how+to+use+{engine_q}"
+    ]
+   }
+  },
+  "google_serp_engine_2": {
+   "source": "google_serp",
+   "arm": "engine",
+   "actor": "nextgensda/chromint-mcp",
+   "group": "google",
+   "max_usd": 0.5,
+   "timeout_s": 3600,
+   "input": {
+    "mode": "auto",
+    "format": "markdown",
+    "proxy": "residential",
+    "country": "US",
+    "maxChars": 200000,
+    "urls": [
+     "https://www.google.com/search?hl=en&gl=us&q={engine_q}+prompt+examples",
+     "https://www.google.com/search?hl=en&gl=us&q=what+can+{engine_q}+do",
+     "https://www.google.com/search?hl=en&gl=us&q={engine_q}+prompts+for+beginners",
+     "https://www.google.com/search?hl=en&gl=us&q={engine_q}+use+cases"
+    ]
+   }
+  },
+  "google_serp_task": {
+   "source": "google_serp",
+   "arm": "task",
+   "actor": "nextgensda/chromint-mcp",
+   "group": "google",
+   "max_usd": 0.5,
+   "timeout_s": 3600,
+   "input": {
+    "mode": "auto",
+    "format": "markdown",
+    "proxy": "residential",
+    "country": "US",
+    "maxChars": 200000,
+    "urls": [
+     "https://www.google.com/search?hl=en&gl=us&q={task_q}+ai+prompt"
+    ]
+   }
+  },
+  "tiktok_engine": {
+   "source": "tiktok",
+   "arm": "engine",
+   "actor": "nextgensda/tiktok-scraper",
+   "group": "tiktok",
+   "max_usd": 0.5,
+   "timeout_s": 3600,
+   "input": {
+    "searches": [
+     "{engine} prompt",
+     "best {engine} prompts",
+     "how I use {engine}",
+     "{engine} tips"
+    ],
+    "maxItemsPerSearch": 40,
+    "maxItems": 1400,
+    "searchVariants": 2,
+    "region": "US"
+   }
+  }
+ }
+}
