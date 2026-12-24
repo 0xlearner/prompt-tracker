@@ -1,4 +1,6 @@
-"""Label everything not yet labelled: python3 -m prompt_tracker.label [shards]. Safe to stop and rerun."""
+"""Label everything not yet labelled: python3 -m prompt_tracker.label [shards] [reddit|wildchat]. Safe to stop and rerun.
+
+With a source, it runs the second look (05_details) for that source instead."""
 import json
 import string
 import subprocess
@@ -10,12 +12,17 @@ from .collect import ROOT
 from .sql import statements
 
 MODEL, LIMIT = "databricks-meta-llama-3-3-70b-instruct", 250
+KINDS = {
+    "reddit": ["choose_tool", "wrong_output", "need_prompt", "how_others_use", "getting_started", "setup_or_bug",
+               "limits_cost", "got_worse", "blocked", "trust_privacy", "not_ai_help", "other"],
+    "wildchat": ["explain", "solve", "write_new", "rewrite", "translate", "summarise", "write_code", "fix_code",
+                 "advise", "brainstorm", "make_media", "chat", "other"]}
 
 
-def shard(i, n, template):
+def shard(i, n, template, extra):
     done = 0
     while True:
-        sql = template.substitute(model=MODEL, max_tokens=300, shards=n, shard=i, limit=LIMIT)
+        sql = template.substitute(model=MODEL, max_tokens=300, shards=n, shard=i, limit=LIMIT, **extra)
         r = subprocess.run(["databricks", "experimental", "aitools", "tools", "query", statements(sql)[0],
                             "--profile", "prompt-tracker"], capture_output=True, text=True)
         if r.returncode:
@@ -28,9 +35,11 @@ def shard(i, n, template):
 
 def main():
     n, t0 = int(sys.argv[1]) if len(sys.argv) > 1 else 8, time.time()
-    template = string.Template((ROOT / "sql" / "02_classify.sql.tmpl").read_text())
+    source = sys.argv[2] if len(sys.argv) > 2 else None
+    extra = {"source": source, "kinds": json.dumps(KINDS[source])} if source else {}
+    template = string.Template((ROOT / "sql" / ("05_details.sql.tmpl" if source else "02_classify.sql.tmpl")).read_text())
     with ThreadPoolExecutor(n) as pool:
-        results = list(pool.map(lambda i: shard(i, n, template), range(n)))
+        results = list(pool.map(lambda i: shard(i, n, template, extra), range(n)))
     print(f"labelled {sum(d for d, _ in results)} in {time.time() - t0:.0f}s")
     errors = [e for _, e in results if e]
     print("\n".join(errors[:2]))

@@ -1,3 +1,4 @@
+import sys
 import unittest
 import tempfile
 from pathlib import Path
@@ -8,8 +9,17 @@ from prompt_tracker.collect import expand
 from prompt_tracker.serp import related
 from prompt_tracker.sql import statements
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+from bait import is_bait  # noqa: E402
+
 
 class Core(unittest.TestCase):
+    def test_comment_bait_needs_a_keyword_and_an_offer(self):
+        for text in ('Comment "PROMPT" and I\'ll send you the guide', "Comment SKILLS and I'll DM you", 'Drop “Edit” to get the link'):
+            self.assertTrue(is_bait(text), text)
+        for text in ("Leave a comment and I'll share more", 'Someone will comment "wow" on this', "Type your idea and get a video"):
+            self.assertFalse(is_bait(text), text)
+
     def budget(self):
         return Budget(Path(tempfile.mkdtemp()) / "l.jsonl", 10, {"meta": 3})
 

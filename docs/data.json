@@ -1,20 +1,8 @@
 {
  "labelled": [
   {
-   "source_name": "TikTok",
-   "n": "3508"
-  },
-  {
    "source_name": "Facebook",
    "n": "740"
-  },
-  {
-   "source_name": "Reddit",
-   "n": "9803"
-  },
-  {
-   "source_name": "Real ChatGPT chats",
-   "n": "3234"
   },
   {
    "source_name": "Google",
@@ -23,6 +11,18 @@
   {
    "source_name": "Instagram",
    "n": "3477"
+  },
+  {
+   "source_name": "Reddit",
+   "n": "9803"
+  },
+  {
+   "source_name": "TikTok",
+   "n": "3508"
+  },
+  {
+   "source_name": "Real ChatGPT chats",
+   "n": "2901"
   }
  ],
  "themes": [
@@ -112,9 +112,9 @@
   },
   {
    "source_name": "Google",
-   "theme": "Coding and data",
-   "n": "197",
-   "share": "0.07168850072780204"
+   "theme": "Personal life",
+   "n": "108",
+   "share": "0.039301310043668124"
   },
   {
    "source_name": "Google",
@@ -124,9 +124,9 @@
   },
   {
    "source_name": "Google",
-   "theme": "Personal life",
-   "n": "108",
-   "share": "0.039301310043668124"
+   "theme": "Coding and data",
+   "n": "197",
+   "share": "0.07168850072780204"
   },
   {
    "source_name": "Google",
@@ -191,56 +191,56 @@
   {
    "source_name": "Real ChatGPT chats",
    "theme": "Images and design",
-   "n": "75",
-   "share": "0.023191094619666047"
+   "n": "74",
+   "share": "0.0255084453636677"
   },
   {
    "source_name": "Real ChatGPT chats",
    "theme": "Prompting tips",
    "n": "11",
-   "share": "0.003401360544217687"
+   "share": "0.003791795932437091"
   },
   {
    "source_name": "Real ChatGPT chats",
    "theme": "Personal life",
-   "n": "212",
-   "share": "0.0655534941249227"
+   "n": "211",
+   "share": "0.072733540158566"
   },
   {
    "source_name": "Real ChatGPT chats",
    "theme": "Learning and questions",
-   "n": "1089",
-   "share": "0.336734693877551"
+   "n": "1021",
+   "share": "0.35194760427438815"
   },
   {
    "source_name": "Real ChatGPT chats",
    "theme": "Unclear",
    "n": "22",
-   "share": "0.006802721088435374"
+   "share": "0.007583591864874182"
   },
   {
    "source_name": "Real ChatGPT chats",
    "theme": "Work and selling",
-   "n": "470",
-   "share": "0.1453308596165739"
+   "n": "325",
+   "share": "0.1120303343674595"
   },
   {
    "source_name": "Real ChatGPT chats",
    "theme": "Coding and data",
-   "n": "602",
-   "share": "0.18614718614718614"
+   "n": "556",
+   "share": "0.1916580489486384"
   },
   {
    "source_name": "Real ChatGPT chats",
    "theme": "Video",
-   "n": "14",
-   "share": "0.004329004329004329"
+   "n": "12",
+   "share": "0.004136504653567736"
   },
   {
    "source_name": "Real ChatGPT chats",
    "theme": "Writing and language",
-   "n": "739",
-   "share": "0.22850958565244278"
+   "n": "669",
+   "share": "0.23061013443640124"
   },
   {
    "source_name": "Reddit",
@@ -322,15 +322,15 @@
   },
   {
    "source_name": "TikTok",
-   "theme": "Work and selling",
-   "n": "300",
-   "share": "0.30425963488843816"
-  },
-  {
-   "source_name": "TikTok",
    "theme": "Video",
    "n": "139",
    "share": "0.140973630831643"
+  },
+  {
+   "source_name": "TikTok",
+   "theme": "Work and selling",
+   "n": "300",
+   "share": "0.30425963488843816"
   },
   {
    "source_name": "TikTok",
@@ -366,9 +366,9 @@
   },
   {
    "source_name": "Real ChatGPT chats",
-   "n": "3234",
-   "visual_share": "0.0191713048855906",
-   "unclear_share": "0.023809523809523808"
+   "n": "2901",
+   "visual_share": "0.020337814546708032",
+   "unclear_share": "0.026542571527059633"
   },
   {
    "source_name": "Google",
@@ -508,6 +508,810 @@
   {
    "phrase": "Grok AI",
    "n": "3"
+  }
+ ],
+ "asks": [
+  {
+   "category": "health_wellness",
+   "kind": "explain",
+   "n": "45"
+  },
+  {
+   "category": "personal_life",
+   "kind": "advise",
+   "n": "19"
+  },
+  {
+   "category": "art_design",
+   "kind": "explain",
+   "n": "8"
+  },
+  {
+   "category": "education_research",
+   "kind": "fix_code",
+   "n": "3"
+  },
+  {
+   "category": "personal_life",
+   "kind": "other",
+   "n": "1"
+  },
+  {
+   "category": "translation_language",
+   "kind": "translate",
+   "n": "100"
+  },
+  {
+   "category": "general_question",
+   "kind": "chat",
+   "n": "58"
+  },
+  {
+   "category": "marketing_social",
+   "kind": "rewrite",
+   "n": "3"
+  },
+  {
+   "category": "general_question",
+   "kind": "write_new",
+   "n": "2"
+  },
+  {
+   "category": "coding_data",
+   "kind": "write_code",
+   "n": "141"
+  },
+  {
+   "category": "video_creation",
+   "kind": "summarise",
+   "n": "3"
+  },
+  {
+   "category": "career_jobs",
+   "kind": "chat",
+   "n": "2"
+  },
+  {
+   "category": "art_design",
+   "kind": "make_media",
+   "n": "36"
+  },
+  {
+   "category": "unclear",
+   "kind": "write_new",
+   "n": "1"
+  },
+  {
+   "category": "general_question",
+   "kind": "explain",
+   "n": "224"
+  },
+  {
+   "category": "writing_storytelling",
+   "kind": "explain",
+   "n": "59"
+  },
+  {
+   "category": "unclear",
+   "kind": "explain",
+   "n": "8"
+  },
+  {
+   "category": "health_wellness",
+   "kind": "translate",
+   "n": "2"
+  },
+  {
+   "category": "career_jobs",
+   "kind": "translate",
+   "n": "2"
+  },
+  {
+   "category": "writing_storytelling",
+   "kind": "chat",
+   "n": "8"
+  },
+  {
+   "category": "health_wellness",
+   "kind": "write_new",
+   "n": "5"
+  },
+  {
+   "category": "coding_data",
+   "kind": "rewrite",
+   "n": "11"
+  },
+  {
+   "category": "business_productivity",
+   "kind": "write_code",
+   "n": "1"
+  },
+  {
+   "category": "roleplay_companionship",
+   "kind": "rewrite",
+   "n": "2"
+  },
+  {
+   "category": "business_productivity",
+   "kind": "solve",
+   "n": "2"
+  },
+  {
+   "category": "education_research",
+   "kind": "summarise",
+   "n": "76"
+  },
+  {
+   "category": "writing_storytelling",
+   "kind": "summarise",
+   "n": "51"
+  },
+  {
+   "category": "education_research",
+   "kind": "chat",
+   "n": "5"
+  },
+  {
+   "category": "education_research",
+   "kind": "rewrite",
+   "n": "38"
+  },
+  {
+   "category": "coding_data",
+   "kind": "brainstorm",
+   "n": "3"
+  },
+  {
+   "category": "unclear",
+   "kind": "chat",
+   "n": "7"
+  },
+  {
+   "category": "translation_language",
+   "kind": "advise",
+   "n": "2"
+  },
+  {
+   "category": "video_creation",
+   "kind": "write_code",
+   "n": "1"
+  },
+  {
+   "category": "business_productivity",
+   "kind": "chat",
+   "n": "1"
+  },
+  {
+   "category": "prompting_itself",
+   "kind": "brainstorm",
+   "n": "1"
+  },
+  {
+   "category": "roleplay_companionship",
+   "kind": "write_new",
+   "n": "3"
+  },
+  {
+   "category": "education_research",
+   "kind": "explain",
+   "n": "347"
+  },
+  {
+   "category": "roleplay_companionship",
+   "kind": "explain",
+   "n": "9"
+  },
+  {
+   "category": "art_design",
+   "kind": "write_new",
+   "n": "10"
+  },
+  {
+   "category": "business_productivity",
+   "kind": "translate",
+   "n": "6"
+  },
+  {
+   "category": "marketing_social",
+   "kind": "chat",
+   "n": "1"
+  },
+  {
+   "category": "ecommerce_product",
+   "kind": "advise",
+   "n": "1"
+  },
+  {
+   "category": "general_question",
+   "kind": "summarise",
+   "n": "6"
+  },
+  {
+   "category": "education_research",
+   "kind": "write_code",
+   "n": "3"
+  },
+  {
+   "category": "marketing_social",
+   "kind": "explain",
+   "n": "6"
+  },
+  {
+   "category": "career_jobs",
+   "kind": "summarise",
+   "n": "27"
+  },
+  {
+   "category": "ecommerce_product",
+   "kind": "translate",
+   "n": "1"
+  },
+  {
+   "category": "marketing_social",
+   "kind": "summarise",
+   "n": "2"
+  },
+  {
+   "category": "ecommerce_product",
+   "kind": "write_code",
+   "n": "1"
+  },
+  {
+   "category": "health_wellness",
+   "kind": "rewrite",
+   "n": "3"
+  },
+  {
+   "category": "ecommerce_product",
+   "kind": "brainstorm",
+   "n": "1"
+  },
+  {
+   "category": "health_wellness",
+   "kind": "brainstorm",
+   "n": "2"
+  },
+  {
+   "category": "marketing_social",
+   "kind": "write_new",
+   "n": "28"
+  },
+  {
+   "category": "education_research",
+   "kind": "advise",
+   "n": "12"
+  },
+  {
+   "category": "career_jobs",
+   "kind": "rewrite",
+   "n": "9"
+  },
+  {
+   "category": "finance_investing",
+   "kind": "write_new",
+   "n": "1"
+  },
+  {
+   "category": "marketing_social",
+   "kind": "brainstorm",
+   "n": "5"
+  },
+  {
+   "category": "coding_data",
+   "kind": "make_media",
+   "n": "2"
+  },
+  {
+   "category": "education_research",
+   "kind": "make_media",
+   "n": "2"
+  },
+  {
+   "category": "art_design",
+   "kind": "advise",
+   "n": "2"
+  },
+  {
+   "category": "business_productivity",
+   "kind": "brainstorm",
+   "n": "5"
+  },
+  {
+   "category": "translation_language",
+   "kind": "chat",
+   "n": "3"
+  },
+  {
+   "category": "health_wellness",
+   "kind": "chat",
+   "n": "2"
+  },
+  {
+   "category": "prompting_itself",
+   "kind": "explain",
+   "n": "6"
+  },
+  {
+   "category": "general_question",
+   "kind": "solve",
+   "n": "8"
+  },
+  {
+   "category": "education_research",
+   "kind": "solve",
+   "n": "55"
+  },
+  {
+   "category": "roleplay_companionship",
+   "kind": "chat",
+   "n": "20"
+  },
+  {
+   "category": "marketing_social",
+   "kind": "make_media",
+   "n": "2"
+  },
+  {
+   "category": "prompting_itself",
+   "kind": "make_media",
+   "n": "3"
+  },
+  {
+   "category": "portrait_photo_edit",
+   "kind": "make_media",
+   "n": "2"
+  },
+  {
+   "category": "personal_life",
+   "kind": "translate",
+   "n": "6"
+  },
+  {
+   "category": "writing_storytelling",
+   "kind": "make_media",
+   "n": "7"
+  },
+  {
+   "category": "ecommerce_product",
+   "kind": "write_new",
+   "n": "18"
+  },
+  {
+   "category": "coding_data",
+   "kind": "summarise",
+   "n": "13"
+  },
+  {
+   "category": "personal_life",
+   "kind": "chat",
+   "n": "29"
+  },
+  {
+   "category": "personal_life",
+   "kind": "brainstorm",
+   "n": "10"
+  },
+  {
+   "category": "finance_investing",
+   "kind": "summarise",
+   "n": "6"
+  },
+  {
+   "category": "general_question",
+   "kind": "rewrite",
+   "n": "3"
+  },
+  {
+   "category": "portrait_photo_edit",
+   "kind": "chat",
+   "n": "1"
+  },
+  {
+   "category": "business_productivity",
+   "kind": "fix_code",
+   "n": "1"
+  },
+  {
+   "category": "art_design",
+   "kind": "summarise",
+   "n": "1"
+  },
+  {
+   "category": "coding_data",
+   "kind": "fix_code",
+   "n": "125"
+  },
+  {
+   "category": "education_research",
+   "kind": "translate",
+   "n": "27"
+  },
+  {
+   "category": "art_design",
+   "kind": "brainstorm",
+   "n": "6"
+  },
+  {
+   "category": "business_productivity",
+   "kind": "explain",
+   "n": "39"
+  },
+  {
+   "category": "translation_language",
+   "kind": "rewrite",
+   "n": "16"
+  },
+  {
+   "category": "unclear",
+   "kind": "translate",
+   "n": "3"
+  },
+  {
+   "category": "coding_data",
+   "kind": "write_new",
+   "n": "20"
+  },
+  {
+   "category": "finance_investing",
+   "kind": "write_code",
+   "n": "3"
+  },
+  {
+   "category": "personal_life",
+   "kind": "write_new",
+   "n": "7"
+  },
+  {
+   "category": "marketing_social",
+   "kind": "translate",
+   "n": "1"
+  },
+  {
+   "category": "finance_investing",
+   "kind": "brainstorm",
+   "n": "1"
+  },
+  {
+   "category": "career_jobs",
+   "kind": "explain",
+   "n": "16"
+  },
+  {
+   "category": "roleplay_companionship",
+   "kind": "summarise",
+   "n": "1"
+  },
+  {
+   "category": "art_design",
+   "kind": "other",
+   "n": "1"
+  },
+  {
+   "category": "coding_data",
+   "kind": "chat",
+   "n": "2"
+  },
+  {
+   "category": "writing_storytelling",
+   "kind": "write_new",
+   "n": "253"
+  },
+  {
+   "category": "career_jobs",
+   "kind": "brainstorm",
+   "n": "3"
+  },
+  {
+   "category": "finance_investing",
+   "kind": "advise",
+   "n": "12"
+  },
+  {
+   "category": "video_creation",
+   "kind": "explain",
+   "n": "5"
+  },
+  {
+   "category": "ecommerce_product",
+   "kind": "explain",
+   "n": "12"
+  },
+  {
+   "category": "writing_storytelling",
+   "kind": "advise",
+   "n": "4"
+  },
+  {
+   "category": "personal_life",
+   "kind": "summarise",
+   "n": "1"
+  },
+  {
+   "category": "portrait_photo_edit",
+   "kind": "translate",
+   "n": "3"
+  },
+  {
+   "category": "coding_data",
+   "kind": "translate",
+   "n": "2"
+  },
+  {
+   "category": "prompting_itself",
+   "kind": "write_new",
+   "n": "1"
+  },
+  {
+   "category": "finance_investing",
+   "kind": "translate",
+   "n": "1"
+  },
+  {
+   "category": "roleplay_companionship",
+   "kind": "make_media",
+   "n": "1"
+  },
+  {
+   "category": "coding_data",
+   "kind": "solve",
+   "n": "24"
+  },
+  {
+   "category": "health_wellness",
+   "kind": "advise",
+   "n": "17"
+  },
+  {
+   "category": "portrait_photo_edit",
+   "kind": "explain",
+   "n": "2"
+  },
+  {
+   "category": "coding_data",
+   "kind": "explain",
+   "n": "206"
+  },
+  {
+   "category": "finance_investing",
+   "kind": "rewrite",
+   "n": "4"
+  },
+  {
+   "category": "general_question",
+   "kind": "brainstorm",
+   "n": "8"
+  },
+  {
+   "category": "career_jobs",
+   "kind": "write_new",
+   "n": "10"
+  },
+  {
+   "category": "career_jobs",
+   "kind": "advise",
+   "n": "3"
+  },
+  {
+   "category": "unclear",
+   "kind": "advise",
+   "n": "1"
+  },
+  {
+   "category": "finance_investing",
+   "kind": "solve",
+   "n": "3"
+  },
+  {
+   "category": "education_research",
+   "kind": "write_new",
+   "n": "106"
+  },
+  {
+   "category": "marketing_social",
+   "kind": "advise",
+   "n": "5"
+  },
+  {
+   "category": "business_productivity",
+   "kind": "summarise",
+   "n": "25"
+  },
+  {
+   "category": "personal_life",
+   "kind": "explain",
+   "n": "23"
+  },
+  {
+   "category": "coding_data",
+   "kind": "advise",
+   "n": "7"
+  },
+  {
+   "category": "general_question",
+   "kind": "translate",
+   "n": "18"
+  },
+  {
+   "category": "unclear",
+   "kind": "other",
+   "n": "2"
+  },
+  {
+   "category": "video_creation",
+   "kind": "make_media",
+   "n": "1"
+  },
+  {
+   "category": "video_creation",
+   "kind": "advise",
+   "n": "1"
+  },
+  {
+   "category": "personal_life",
+   "kind": "rewrite",
+   "n": "2"
+  },
+  {
+   "category": "translation_language",
+   "kind": "explain",
+   "n": "29"
+  },
+  {
+   "category": "general_question",
+   "kind": "advise",
+   "n": "8"
+  },
+  {
+   "category": "writing_storytelling",
+   "kind": "brainstorm",
+   "n": "25"
+  },
+  {
+   "category": "art_design",
+   "kind": "translate",
+   "n": "2"
+  },
+  {
+   "category": "general_question",
+   "kind": "other",
+   "n": "1"
+  },
+  {
+   "category": "ecommerce_product",
+   "kind": "make_media",
+   "n": "1"
+  },
+  {
+   "category": "video_creation",
+   "kind": "brainstorm",
+   "n": "1"
+  },
+  {
+   "category": "writing_storytelling",
+   "kind": "rewrite",
+   "n": "82"
+  },
+  {
+   "category": "business_productivity",
+   "kind": "write_new",
+   "n": "12"
+  },
+  {
+   "category": "writing_storytelling",
+   "kind": "translate",
+   "n": "28"
+  },
+  {
+   "category": "finance_investing",
+   "kind": "explain",
+   "n": "20"
+  },
+  {
+   "category": "education_research",
+   "kind": "brainstorm",
+   "n": "10"
+  },
+  {
+   "category": "business_productivity",
+   "kind": "advise",
+   "n": "6"
+  },
+  {
+   "category": "business_productivity",
+   "kind": "rewrite",
+   "n": "16"
+  },
+  {
+   "category": "general_question",
+   "kind": "make_media",
+   "n": "1"
+  },
+  {
+   "category": "translation_language",
+   "kind": "write_new",
+   "n": "2"
+  },
+  {
+   "category": "health_wellness",
+   "kind": "summarise",
+   "n": "1"
+  }
+ ],
+ "stuck": [
+  {
+   "kind": "getting_started",
+   "n": "67"
+  },
+  {
+   "kind": "setup_or_bug",
+   "n": "64"
+  },
+  {
+   "kind": "limits_cost",
+   "n": "24"
+  },
+  {
+   "kind": "how_others_use",
+   "n": "68"
+  },
+  {
+   "kind": "need_prompt",
+   "n": "32"
+  },
+  {
+   "kind": "blocked",
+   "n": "11"
+  },
+  {
+   "kind": "trust_privacy",
+   "n": "8"
+  },
+  {
+   "kind": "wrong_output",
+   "n": "83"
+  },
+  {
+   "kind": "got_worse",
+   "n": "5"
+  },
+  {
+   "kind": "choose_tool",
+   "n": "58"
+  }
+ ],
+ "full_prompt": [
+  {
+   "source_name": "TikTok",
+   "n": "3010",
+   "full": "500"
+  },
+  {
+   "source_name": "Instagram",
+   "n": "2775",
+   "full": "166"
+  }
+ ],
+ "bait": [
+  {
+   "source_name": "Instagram",
+   "posts": 3522,
+   "bait": 1034,
+   "accounts": 2447,
+   "bait_accounts": 631
+  },
+  {
+   "source_name": "TikTok",
+   "posts": 2461,
+   "bait": 189,
+   "accounts": 1872,
+   "bait_accounts": 139
+  },
+  {
+   "source_name": "Facebook",
+   "posts": 754,
+   "bait": 177,
+   "accounts": 10,
+   "bait_accounts": 3
   }
  ],
  "runs": [

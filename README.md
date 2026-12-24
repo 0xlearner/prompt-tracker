@@ -22,7 +22,10 @@ databricks fs cp -r data/raw dbfs:/Volumes/workspace/prompt_tracker/landing/raw 
 databricks fs cp data/ledger.jsonl dbfs:/Volumes/workspace/prompt_tracker/landing/ledger/ledger.jsonl --overwrite -p prompt-tracker
 python3 -m prompt_tracker.sql sql/01_bronze_silver.sql
 python3 -m prompt_tracker.sql sql/00_labels_table.sql
+python3 -m prompt_tracker.sql sql/04_details_table.sql
 python3 -m prompt_tracker.label 8                               # resumable; labels only what is new
+python3 -m prompt_tracker.label 4 reddit                        # what help requests are stuck on (after the line above)
+python3 -m prompt_tracker.label 4 wildchat                      # what real chats want done
 python3 -m prompt_tracker.sql sql/03_gold.sql
 python3 tools/make_dashboard.py                                 # dashboards/prompt_trends.lvdash.json
 ```

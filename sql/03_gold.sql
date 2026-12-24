@@ -15,8 +15,14 @@ SELECT s.text_id, s.source, s.item_type, s.item_types, s.arms, s.found_by, s.cop
   l.signal NOT IN ('not_ai', 'discussion') AS ask,
   array_contains(s.arms, 'engine') OR s.source = 'facebook' AS neutral_arm,
   s.source = 'wildchat' OR exists(s.found_by, f -> lower(f) LIKE '%chatgpt%') AS chatgpt_only
-FROM workspace.prompt_tracker.silver_items s JOIN workspace.prompt_tracker.labels l USING (text_id)
-WHERE s.is_template_rep;
+FROM (
+  -- Chats: scripts send the same request with new details each time. Five or more sharing their first 30 letters count once.
+  SELECT *, count(*) OVER (PARTITION BY source, opening) >= 5 AS bulk,
+    row_number() OVER (PARTITION BY source, opening ORDER BY text_id) AS bulk_rank
+  FROM (SELECT *, left(regexp_replace(lower(text), '[^\\p{L}]+', ''), 30) AS opening
+        FROM workspace.prompt_tracker.silver_items WHERE is_template_rep)
+) s JOIN workspace.prompt_tracker.labels l USING (text_id)
+WHERE NOT (s.source = 'wildchat' AND s.bulk AND s.bulk_rank > 1);
 
 -- Category share within each source. Task searches are left out: we chose those topics.
 CREATE OR REPLACE TABLE workspace.prompt_tracker.gold_category_share AS
@@ -59,3 +65,9 @@ SELECT split_part(actor, '/', 2) AS actor, count(*) AS runs, sum(items) AS items
   sum(list_price_usd) AS list_price_usd, sum(usage_usd) AS usage_usd,
   try_divide(sum(list_price_usd), sum(items)) * 1000 AS list_per_1k, try_divide(sum(usage_usd), sum(items)) * 1000 AS usage_per_1k
 FROM workspace.prompt_tracker.bronze_runs GROUP BY 1;
+
+-- What real chats want done, and what Reddit help requests are stuck on (see 05_details.sql.tmpl).
+CREATE OR REPLACE TABLE workspace.prompt_tracker.gold_details AS
+SELECT g.source, g.category, d.kind, count(*) AS n
+FROM workspace.prompt_tracker.gold_items g JOIN workspace.prompt_tracker.details d USING (text_id)
+WHERE g.source = 'wildchat' OR g.signal = 'help_request' GROUP BY 1, 2, 3;

@@ -54,8 +54,8 @@ def cell(v):
 
 heat = "<table><thead><tr><th></th>" + "".join(f"<th>{'Real chats' if c == REAL else c}</th>" for c in cols) + "</tr></thead>" + "".join(
     f"<tr><th>{t}</th>" + "".join(cell(share.get((c, t), 0)) for c in cols) + "</tr>" for t in THEMES if t != "Unclear") + "</table>"
-draw("themes", "AI: POSTS VS REAL USE", "<em>75%</em> of real chats: learning, writing, coding", "Share of texts by theme, for each source.", heat,
-     "Columns add up to slightly under 100%: a few texts were unclear.", "3,234 chats · 10,029 posts and searches · Dec 2026")
+draw("themes", "AI: POSTS VS REAL USE", "<em>77%</em> of real chats: learning, writing, coding", "Share of texts by theme, for each source.", heat,
+     "Columns add up to slightly under 100%: a few texts were unclear.", "2,901 chats · 10,029 posts and searches · Dec 2026")
 vis = sorted((r for r in d["visual"] if r["source_name"] != "Facebook"), key=lambda r: -float(r["visual_share"]))
 draw("visual-share", "CHATGPT ONLY", "Pictures: <em>2%</em> of real chats, 23% of Google searches", "Share of texts about making images or video. Searches that named ChatGPT only.",
      bars([("Real chats" if r["source_name"] == REAL else r["source_name"], float(r["visual_share"]), pct(float(r["visual_share"])), r["source_name"] == REAL) for r in vis], 84),
