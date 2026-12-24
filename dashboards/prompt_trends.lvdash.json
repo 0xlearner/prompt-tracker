@@ -1,0 +1,612 @@
+{
+ "datasets": [
+  {
+   "name": "kpis",
+   "displayName": "kpis",
+   "queryLines": [
+    "SELECT (SELECT count(*) FROM gold_items) AS texts, max(IF(source_name = 'Real ChatGPT chats', visual_share, NULL)) AS real_visual, max(IF(source_name = 'Google', visual_share, NULL)) AS google_visual, (SELECT max(share) FROM gold_theme_share WHERE source_name = 'Real ChatGPT chats' AND theme = 'Learning and questions') AS real_learning FROM gold_visual_share "
+   ]
+  },
+  {
+   "name": "themes",
+   "displayName": "themes",
+   "queryLines": [
+    "SELECT source_name, theme, share, n FROM gold_theme_share WHERE theme <> 'Unclear' "
+   ]
+  },
+  {
+   "name": "visual",
+   "displayName": "visual",
+   "queryLines": [
+    "SELECT source_name, visual_share, n FROM gold_visual_share ORDER BY visual_share DESC "
+   ]
+  },
+  {
+   "name": "tools",
+   "displayName": "tools",
+   "queryLines": [
+    "SELECT tool, source_name, posts FROM gold_tool_mentions ORDER BY posts DESC "
+   ]
+  },
+  {
+   "name": "related",
+   "displayName": "related",
+   "queryLines": [
+    "SELECT phrase, kind, found_on_searches FROM gold_related_searches ORDER BY found_on_searches DESC, phrase "
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "name": "main",
+   "displayName": "Prompt trends",
+   "pageType": "PAGE_TYPE_CANVAS",
+   "layoutVersion": "GRID_V1",
+   "layout": [
+    {
+     "widget": {
+      "name": "title",
+      "multilineTextboxSpec": {
+       "lines": [
+        "# What people post about AI vs. what they ask it\n",
+        "\n",
+        "Prompts and AI posts from Reddit, TikTok, Instagram, Facebook and Google, compared with real ChatGPT chats (WildChat, 2023-2025). Labels are AI-generated: a second AI reader agreed on 76% of themes and 88% of image/video calls in a 180-text check. No human check yet."
+       ]
+      }
+     },
+     "position": {
+      "x": 0,
+      "y": 0,
+      "width": 12,
+      "height": 3
+     }
+    },
+    {
+     "widget": {
+      "name": "kpi-texts",
+      "queries": [
+       {
+        "name": "main_query",
+        "query": {
+         "datasetName": "kpis",
+         "fields": [
+          {
+           "name": "texts",
+           "expression": "`texts`"
+          }
+         ],
+         "disaggregated": true
+        }
+       }
+      ],
+      "spec": {
+       "version": 2,
+       "widgetType": "counter",
+       "encodings": {
+        "value": {
+         "fieldName": "texts",
+         "displayName": "Texts labelled",
+         "format": {
+          "type": "number-plain"
+         }
+        }
+       },
+       "frame": {
+        "showTitle": true,
+        "title": "Texts labelled",
+        "showDescription": true,
+        "description": "Repeated templates counted once"
+       }
+      }
+     },
+     "position": {
+      "x": 0,
+      "y": 3,
+      "width": 3,
+      "height": 3
+     }
+    },
+    {
+     "widget": {
+      "name": "kpi-real",
+      "queries": [
+       {
+        "name": "main_query",
+        "query": {
+         "datasetName": "kpis",
+         "fields": [
+          {
+           "name": "real_visual",
+           "expression": "`real_visual`"
+          }
+         ],
+         "disaggregated": true
+        }
+       }
+      ],
+      "spec": {
+       "version": 2,
+       "widgetType": "counter",
+       "encodings": {
+        "value": {
+         "fieldName": "real_visual",
+         "displayName": "Real chats: image or video",
+         "format": {
+          "type": "number-percent",
+          "decimalPlaces": {
+           "type": "max",
+           "places": 1
+          }
+         }
+        }
+       },
+       "frame": {
+        "showTitle": true,
+        "title": "Real chats: image or video",
+        "showDescription": true,
+        "description": "Share of ChatGPT messages"
+       }
+      }
+     },
+     "position": {
+      "x": 3,
+      "y": 3,
+      "width": 3,
+      "height": 3
+     }
+    },
+    {
+     "widget": {
+      "name": "kpi-google",
+      "queries": [
+       {
+        "name": "main_query",
+        "query": {
+         "datasetName": "kpis",
+         "fields": [
+          {
+           "name": "google_visual",
+           "expression": "`google_visual`"
+          }
+         ],
+         "disaggregated": true
+        }
+       }
+      ],
+      "spec": {
+       "version": 2,
+       "widgetType": "counter",
+       "encodings": {
+        "value": {
+         "fieldName": "google_visual",
+         "displayName": "Google: image or video",
+         "format": {
+          "type": "number-percent",
+          "decimalPlaces": {
+           "type": "max",
+           "places": 0
+          }
+         }
+        }
+       },
+       "frame": {
+        "showTitle": true,
+        "title": "Google: image or video",
+        "showDescription": true,
+        "description": "ChatGPT searches only"
+       }
+      }
+     },
+     "position": {
+      "x": 6,
+      "y": 3,
+      "width": 3,
+      "height": 3
+     }
+    },
+    {
+     "widget": {
+      "name": "kpi-learning",
+      "queries": [
+       {
+        "name": "main_query",
+        "query": {
+         "datasetName": "kpis",
+         "fields": [
+          {
+           "name": "real_learning",
+           "expression": "`real_learning`"
+          }
+         ],
+         "disaggregated": true
+        }
+       }
+      ],
+      "spec": {
+       "version": 2,
+       "widgetType": "counter",
+       "encodings": {
+        "value": {
+         "fieldName": "real_learning",
+         "displayName": "Real chats: learning",
+         "format": {
+          "type": "number-percent",
+          "decimalPlaces": {
+           "type": "max",
+           "places": 0
+          }
+         }
+        }
+       },
+       "frame": {
+        "showTitle": true,
+        "title": "Real chats: learning",
+        "showDescription": true,
+        "description": "Learning and questions, the top theme"
+       }
+      }
+     },
+     "position": {
+      "x": 9,
+      "y": 3,
+      "width": 3,
+      "height": 3
+     }
+    },
+    {
+     "widget": {
+      "name": "theme-map",
+      "queries": [
+       {
+        "name": "main_query",
+        "query": {
+         "datasetName": "themes",
+         "fields": [
+          {
+           "name": "source_name",
+           "expression": "`source_name`"
+          },
+          {
+           "name": "theme",
+           "expression": "`theme`"
+          },
+          {
+           "name": "share",
+           "expression": "`share`"
+          }
+         ],
+         "disaggregated": true
+        }
+       }
+      ],
+      "spec": {
+       "version": 3,
+       "widgetType": "heatmap",
+       "encodings": {
+        "x": {
+         "fieldName": "source_name",
+         "displayName": "Source",
+         "scale": {
+          "type": "categorical",
+          "sort": {
+           "by": "custom-order",
+           "orderedValues": [
+            "Real ChatGPT chats",
+            "Google",
+            "Reddit",
+            "TikTok",
+            "Instagram",
+            "Facebook"
+           ]
+          }
+         },
+         "axis": {
+          "hideTitle": true
+         }
+        },
+        "y": {
+         "fieldName": "theme",
+         "displayName": "Theme",
+         "scale": {
+          "type": "categorical"
+         },
+         "axis": {
+          "hideTitle": true
+         }
+        },
+        "color": {
+         "fieldName": "share",
+         "displayName": "Share of source",
+         "format": {
+          "type": "number-percent",
+          "decimalPlaces": {
+           "type": "max",
+           "places": 0
+          }
+         },
+         "scale": {
+          "type": "quantitative",
+          "colorRamp": {
+           "mode": "custom-sequential",
+           "start": "#E6F1FA",
+           "end": "#0B4A7D"
+          }
+         }
+        },
+        "label": {
+         "show": true
+        }
+       },
+       "frame": {
+        "showTitle": true,
+        "title": "What each source is about",
+        "showDescription": true,
+        "description": "Share of texts within each source. Facebook reflects 15 chosen pages, many of them photo-prompt pages."
+       }
+      }
+     },
+     "position": {
+      "x": 0,
+      "y": 6,
+      "width": 12,
+      "height": 7
+     }
+    },
+    {
+     "widget": {
+      "name": "visual-bar",
+      "queries": [
+       {
+        "name": "main_query",
+        "query": {
+         "datasetName": "visual",
+         "fields": [
+          {
+           "name": "source_name",
+           "expression": "`source_name`"
+          },
+          {
+           "name": "visual_share",
+           "expression": "`visual_share`"
+          }
+         ],
+         "disaggregated": true
+        }
+       }
+      ],
+      "spec": {
+       "version": 3,
+       "widgetType": "bar",
+       "encodings": {
+        "x": {
+         "fieldName": "visual_share",
+         "displayName": "Image or video share",
+         "scale": {
+          "type": "quantitative"
+         },
+         "format": {
+          "type": "number-percent",
+          "decimalPlaces": {
+           "type": "max",
+           "places": 0
+          }
+         }
+        },
+        "y": {
+         "fieldName": "source_name",
+         "displayName": "Source",
+         "scale": {
+          "type": "categorical",
+          "sort": {
+           "by": "custom-order",
+           "orderedValues": [
+            "TikTok",
+            "Google",
+            "Instagram",
+            "Reddit",
+            "Real ChatGPT chats"
+           ]
+          }
+         },
+         "axis": {
+          "hideTitle": true
+         }
+        },
+        "label": {
+         "show": true
+        }
+       },
+       "frame": {
+        "showTitle": true,
+        "title": "ChatGPT only: how much is about images or video",
+        "showDescription": true,
+        "description": "Likely an undercount for Google and social posts: many never say what is being made."
+       }
+      }
+     },
+     "position": {
+      "x": 0,
+      "y": 13,
+      "width": 6,
+      "height": 6
+     }
+    },
+    {
+     "widget": {
+      "name": "tools-bar",
+      "queries": [
+       {
+        "name": "main_query",
+        "query": {
+         "datasetName": "tools",
+         "fields": [
+          {
+           "name": "tool",
+           "expression": "`tool`"
+          },
+          {
+           "name": "posts",
+           "expression": "`posts`"
+          },
+          {
+           "name": "source_name",
+           "expression": "`source_name`"
+          }
+         ],
+         "disaggregated": true
+        }
+       }
+      ],
+      "spec": {
+       "version": 3,
+       "widgetType": "bar",
+       "encodings": {
+        "x": {
+         "fieldName": "posts",
+         "displayName": "Posts naming the tool",
+         "scale": {
+          "type": "quantitative"
+         }
+        },
+        "y": {
+         "fieldName": "tool",
+         "displayName": "Tool",
+         "scale": {
+          "type": "categorical",
+          "sort": {
+           "by": "custom-order",
+           "orderedValues": [
+            "ChatGPT",
+            "Claude",
+            "Gemini",
+            "Midjourney",
+            "Grok",
+            "Copilot",
+            "Perplexity",
+            "DeepSeek"
+           ]
+          }
+         },
+         "axis": {
+          "hideTitle": true
+         }
+        },
+        "color": {
+         "fieldName": "source_name",
+         "displayName": "Source",
+         "scale": {
+          "type": "categorical"
+         }
+        }
+       },
+       "frame": {
+        "showTitle": true,
+        "title": "AI tools people name",
+        "showDescription": true,
+        "description": "Posts found by topic, such as 'resume prompt', so no tool was searched for."
+       }
+      }
+     },
+     "position": {
+      "x": 6,
+      "y": 13,
+      "width": 6,
+      "height": 6
+     }
+    },
+    {
+     "widget": {
+      "name": "related",
+      "queries": [
+       {
+        "name": "main_query",
+        "query": {
+         "datasetName": "related",
+         "fields": [
+          {
+           "name": "phrase",
+           "expression": "`phrase`"
+          },
+          {
+           "name": "kind",
+           "expression": "`kind`"
+          },
+          {
+           "name": "found_on_searches",
+           "expression": "`found_on_searches`"
+          }
+         ],
+         "disaggregated": true
+        }
+       }
+      ],
+      "spec": {
+       "version": 2,
+       "widgetType": "table",
+       "encodings": {
+        "columns": [
+         {
+          "fieldName": "phrase",
+          "displayName": "Phrase"
+         },
+         {
+          "fieldName": "kind",
+          "displayName": "Where Google shows it"
+         },
+         {
+          "fieldName": "found_on_searches",
+          "displayName": "Searches it appeared on"
+         }
+        ]
+       },
+       "frame": {
+        "showTitle": true,
+        "title": "What people also search for on Google",
+        "showDescription": true,
+        "description": "From 119 Google results pages about AI prompts, US, December 2026"
+       }
+      }
+     },
+     "position": {
+      "x": 0,
+      "y": 19,
+      "width": 12,
+      "height": 8
+     }
+    }
+   ]
+  }
+ ],
+ "uiSettings": {
+  "theme": {
+   "canvasBackgroundColor": {
+    "light": "#FAFBFC",
+    "dark": "#1F272D"
+   },
+   "widgetBackgroundColor": {
+    "light": "#FFFFFF",
+    "dark": "#11171C"
+   },
+   "widgetBorderColor": {
+    "light": "#FFFFFF",
+    "dark": "#11171C"
+   },
+   "fontColor": {
+    "light": "#11171C",
+    "dark": "#E8ECF0"
+   },
+   "selectionColor": {
+    "light": "#2272B4",
+    "dark": "#8ACAFF"
+   },
+   "visualizationColors": [
+    "#0072B2",
+    "#E69F00",
+    "#009E73",
+    "#CC79A7",
+    "#D55E00"
+   ],
+   "widgetHeaderAlignment": "LEFT"
+  }
+ }
+}

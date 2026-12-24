@@ -4,7 +4,9 @@ What prompts do people share, search for and sell, and how does that differ from
 actually ask AI? Collected with [Apify](https://apify.com/nextgensda) actors built by this
 project's author, stored as Delta tables in Databricks.
 
-Status: pilot. Labels are model-generated and have not been checked against hand labels yet.
+Status: first full run (December 2026). Labels are model-generated. A second AI reader (Claude, 180 texts,
+labelled before seeing the model's answers) agreed on 76% of themes, 72% of categories, 68% of signals and
+88% of image/video calls. No human has checked them yet, and the model tends to miss images.
 
 ## Run
 
@@ -19,10 +21,14 @@ python3 -m prompt_tracker.collect config/pilot.json reddit     # one source
 databricks fs cp -r data/raw dbfs:/Volumes/workspace/prompt_tracker/landing/raw --overwrite -p prompt-tracker
 databricks fs cp data/ledger.jsonl dbfs:/Volumes/workspace/prompt_tracker/landing/ledger/ledger.jsonl --overwrite -p prompt-tracker
 python3 -m prompt_tracker.sql sql/01_bronze_silver.sql
+python3 -m prompt_tracker.sql sql/00_labels_table.sql
+python3 -m prompt_tracker.label 8                               # resumable; labels only what is new
+python3 -m prompt_tracker.sql sql/03_gold.sql
+python3 tools/make_dashboard.py                                 # dashboards/prompt_trends.lvdash.json
 ```
 
-`sql/02_classify.sql.tmpl` labels a set of rows (run once per group of sources, in parallel);
-`sql/03_labels.sql` joins the parts. Set `"enabled": false` on a source to skip it.
+After collecting Google results pages, run `python3 -m prompt_tracker.serp` before uploading: it extracts
+"People also ask" and "People also search for". Set `"enabled": false` on a source to skip it.
 
 ## Budget
 
