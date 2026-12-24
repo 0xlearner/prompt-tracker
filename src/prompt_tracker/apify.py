@@ -31,9 +31,9 @@ def call(method, path, body=None, **params):
         return json.load(r)
 
 
-def run_actor(actor, run_input, max_usd, timeout_s):
+def run_actor(actor, run_input, max_usd, timeout_s, build=None):
     run = call("POST", f"acts/{actor.replace('/', '~')}/runs", run_input,
-               maxTotalChargeUsd=max_usd, timeout=timeout_s)["data"]
+               maxTotalChargeUsd=max_usd, timeout=timeout_s, **({"build": build} if build else {}))["data"]
     while run["status"] not in DONE:
         run = call("GET", f"actor-runs/{run['id']}", waitForFinish=60)["data"]
     time.sleep(8)  # usage figures settle shortly after the run ends

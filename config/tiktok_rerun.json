@@ -1,0 +1,102 @@
+{
+  "phase": "tiktok_rerun",
+  "total_usd": 20.18,
+  "group_caps": {
+    "meta": 6.04
+  },
+  "engines": [
+    "ChatGPT",
+    "Gemini",
+    "Claude",
+    "Midjourney",
+    "DeepSeek",
+    "Grok",
+    "Copilot",
+    "Sora",
+    "Veo 3",
+    "Nano Banana"
+  ],
+  "tasks": [
+    "Amazon listing",
+    "Etsy product description",
+    "jewelry product photo",
+    "product photography",
+    "social media caption",
+    "ad copy",
+    "SEO blog post",
+    "email writing",
+    "resume and cover letter",
+    "job interview",
+    "business plan",
+    "meeting notes",
+    "spreadsheet formula",
+    "coding",
+    "data analysis",
+    "story writing",
+    "book writing",
+    "screenplay",
+    "essay writing",
+    "study guide",
+    "lesson plan",
+    "language translation",
+    "portrait photo",
+    "couple photo",
+    "headshot",
+    "logo design",
+    "poster design",
+    "anime art",
+    "tattoo design",
+    "interior design",
+    "cinematic video",
+    "product video",
+    "music and lyrics",
+    "roleplay character",
+    "fitness plan",
+    "meal plan",
+    "travel planning",
+    "relationship advice",
+    "budgeting",
+    "stock trading"
+  ],
+  "sources": {
+    "tiktok_task": {
+      "source": "tiktok",
+      "arm": "task",
+      "actor": "nextgensda/tiktok-scraper",
+      "group": "tiktok",
+      "max_usd": 0.5,
+      "timeout_s": 3600,
+      "input": {
+        "searches": [
+          "{task} AI prompt",
+          "ChatGPT {task}"
+        ],
+        "maxItemsPerSearch": 40,
+        "maxItems": 2500,
+        "searchVariants": 2
+      },
+      "build": "beta"
+    },
+    "tiktok_engine": {
+      "source": "tiktok",
+      "arm": "engine",
+      "actor": "nextgensda/tiktok-scraper",
+      "group": "tiktok",
+      "max_usd": 0.5,
+      "timeout_s": 3600,
+      "input": {
+        "searches": [
+          "{engine} prompt",
+          "best {engine} prompts",
+          "how I use {engine}",
+          "{engine} tips"
+        ],
+        "maxItemsPerSearch": 40,
+        "maxItems": 1400,
+        "searchVariants": 2,
+        "region": "US"
+      },
+      "build": "beta"
+    }
+  }
+}

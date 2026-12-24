@@ -49,7 +49,7 @@ def write(cfg, name, src, rows, meta):
 def collect_actor(cfg, budget, name, src):
     budget.reserve(name, src["group"], src["max_usd"])
     run = apify.run_actor(src["actor"], expand(src["input"], cfg["engines"], cfg.get("tasks", ())),
-                          src["max_usd"], src.get("timeout_s", 900))
+                          src["max_usd"], src.get("timeout_s", 900), src.get("build"))
     rows = apify.items(run["defaultDatasetId"])
     row = budget.settle(name, {"phase": cfg["phase"], "source": src.get("source", name), "job": name, "actor": src["actor"],
                                **apify.summarize(run, len(rows))})

@@ -2,7 +2,7 @@
  "labelled": [
   {
    "source_name": "TikTok",
-   "n": "2356"
+   "n": "3508"
   },
   {
    "source_name": "Facebook",
@@ -299,64 +299,64 @@
   {
    "source_name": "TikTok",
    "theme": "Coding and data",
-   "n": "43",
-   "share": "0.05858310626702997"
+   "n": "63",
+   "share": "0.06389452332657201"
   },
   {
    "source_name": "TikTok",
    "theme": "Personal life",
-   "n": "14",
-   "share": "0.01907356948228883"
+   "n": "16",
+   "share": "0.016227180527383367"
   },
   {
    "source_name": "TikTok",
    "theme": "Prompting tips",
-   "n": "137",
-   "share": "0.18664850136239783"
+   "n": "181",
+   "share": "0.18356997971602435"
   },
   {
    "source_name": "TikTok",
    "theme": "Unclear",
    "n": "8",
-   "share": "0.010899182561307902"
+   "share": "0.008113590263691683"
   },
   {
    "source_name": "TikTok",
    "theme": "Work and selling",
-   "n": "213",
-   "share": "0.2901907356948229"
+   "n": "300",
+   "share": "0.30425963488843816"
   },
   {
    "source_name": "TikTok",
    "theme": "Video",
-   "n": "112",
-   "share": "0.15258855585831063"
+   "n": "139",
+   "share": "0.140973630831643"
   },
   {
    "source_name": "TikTok",
    "theme": "Writing and language",
-   "n": "6",
-   "share": "0.008174386920980926"
+   "n": "12",
+   "share": "0.012170385395537525"
   },
   {
    "source_name": "TikTok",
    "theme": "Images and design",
-   "n": "158",
-   "share": "0.21525885558583105"
+   "n": "205",
+   "share": "0.2079107505070994"
   },
   {
    "source_name": "TikTok",
    "theme": "Learning and questions",
-   "n": "43",
-   "share": "0.05858310626702997"
+   "n": "62",
+   "share": "0.06288032454361055"
   }
  ],
  "visual": [
   {
    "source_name": "TikTok",
-   "n": "92",
-   "visual_share": "0.2391304347826087",
-   "unclear_share": "0.43478260869565216"
+   "n": "128",
+   "visual_share": "0.21875",
+   "unclear_share": "0.421875"
   },
   {
    "source_name": "Reddit",
@@ -743,6 +743,24 @@
    "items": 775,
    "secs": 615,
    "list_price_usd": 0.1405,
+   "ok": true
+  },
+  {
+   "actor": "tiktok-scraper",
+   "job": "tiktok_task",
+   "phase": "tiktok_rerun",
+   "items": 1734,
+   "secs": 1374,
+   "list_price_usd": 0.31312,
+   "ok": true
+  },
+  {
+   "actor": "tiktok-scraper",
+   "job": "tiktok_engine",
+   "phase": "tiktok_rerun",
+   "items": 784,
+   "secs": 1551,
+   "list_price_usd": 0.14212,
    "ok": true
   }
  ]

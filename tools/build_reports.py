@@ -134,7 +134,7 @@ Images and design came to {rs('Images and design'):.0%}. On Google it was {share
 <ul><li><b>The labels are a model's, and no person has checked them.</b> A second AI labelled 180 texts without seeing the first one's answers. They agreed on the theme 76% of the time and on image or video 88% of the time.</li>
 <li><b>WildChat isn't all of ChatGPT.</b> Its users came to a free research chatbot, it ends in April 2025 and it has little image use by design.</li>
 <li><b>Search results aren't a random sample</b> of what's on a platform. They're what its search chose to show.</li>
-<li><b>Small groups are rough.</b> TikTok's ChatGPT-only figure rests on 92 posts.</li></ul>
+<li><b>Small groups are rough.</b> TikTok's ChatGPT-only figure rests on 128 posts.</li></ul>
 <p><a href="data.json">Download the figures (JSON)</a></p>"""
     return page("What people post about AI vs. what they ask it", "Posts and searches about AI compared with real ChatGPT conversations.", "index.html", body)
 
@@ -143,11 +143,12 @@ ACTORS = [  # slug, name, unit, list price, max rows the settings allowed, publi
     ("reddit-scraper", "Reddit", "posts and comments", "$1.00 posts, $0.40 comments", 700 + 5550 + 2350 + 3900 + 1950, True),
     ("instagram-scraper", "Instagram", "posts", "$0.40", 500 + 5900 + 1950, False),
     ("facebook-scraper", "Facebook", "posts", "$1.50", 500 + 1450, False),
-    ("tiktok-scraper", "TikTok", "videos", "$0.18 ($0.25 from 3 January 2027)", 500 + 2500 + 4 * 625 + 1400, True)]
+    ("tiktok-scraper", "TikTok", "videos", "$0.18 ($0.25 from 3 January 2027)", 2500 + 1400, True)]
 
 
 def actors(d):
-    runs = d["runs"]
+    # TikTok: the two study jobs, rerun on build 0.1.12. Earlier TikTok runs stay in data.json.
+    runs = [r for r in d["runs"] if r["actor"] != "tiktok-scraper" or r["phase"] == "tiktok_rerun"]
     agg = {}
     for slug, *_ in ACTORS:
         mine = [r for r in runs if r["actor"] == slug]
@@ -168,18 +169,18 @@ def actors(d):
     total = sum(r["list_price_usd"] for r in runs)
     items = sum(a["items"] for a in agg.values())
     body = f"""<h1>{items:,} posts and 480 Google pages for ${total:.2f}</h1>
-<p class=lead>The <a href="index.html">AI prompt study</a> needed Reddit, TikTok, Instagram, Facebook and Google data in one afternoon. This is what five scrapers returned, how fast, and at what price. "Posts" here includes comments and videos.</p>
+<p class=lead>The <a href="index.html">AI prompt study</a> needed Reddit, TikTok, Instagram, Facebook and Google data in one day. This is what five scrapers returned, how fast, and at what price. "Posts" here includes comments and videos.</p>
 <p><b>I built all five</b>, so read this as a maker's log rather than an independent review. The weak spots are here too.</p>
 <h2>Price</h2>
 <div class=card><table><thead><tr><th>Scraper</th><th class=n>Runs</th><th class=n>Items</th><th>Price per 1,000</th><th class=n>Total</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p class=note>Store prices on 24 December 2026, plus a $0.001 start fee per run. Prices for unreleased scrapers may change.</p>
 <h2>Speed</h2>
-<div class=card><h3>Items per minute of run time</h3><p class=note>Averaged over every run in the study, at default speed settings.</p><div class=bars>{sbars}</div></div>
-<p>I ran jobs side by side, so the wait was shorter than these numbers suggest. The longest single run, on TikTok, took 17 minutes.</p>
+<div class=card><h3>Items per minute of run time</h3><p class=note>Averaged over the runs in the table, at default speed settings.</p><div class=bars>{sbars}</div></div>
+<p>I ran jobs side by side, so the wait was shorter than these numbers suggest. The longest single run, on TikTok, took 26 minutes because it was stuck on a slow proxy.</p>
 <h2>How much of what I asked for came back</h2>
 <div class=card><h3>Items returned, as a share of the maximum I set</h3><p class=note>The maximum is a ceiling, not a promise: many searches don't have that many results.</p><div class=bars>{cbars}</div></div>
-<p>Every run ended as "succeeded", which says little on its own. Counting what came back turned up two things:</p>
-<ul><li><b>TikTok thins out in long runs.</b> In one run of 80 searches, the first 30 found about 28 new videos each and the last 10 found 1.5. Four runs started right afterwards found 160 videos in 100 searches. A later run of 40 searches found 775. Until that's fixed, keep runs to about 40 searches and check the counts.</li>
+<p>Every run ended as "succeeded", which says little on its own. Two things to know:</p>
+<ul><li><b>TikTok holds up over long runs.</b> In a run of 80 searches, the first 10 found about 26 new videos each and the last 10 found 19. My first runs for the study faded towards the end, so I fixed the scraper (version 0.1.12) and ran the same searches again. The TikTok figures here are from those second runs.</li>
 <li><b>Facebook depends on the page.</b> In the first test, 4 of 10 pages returned nothing, and some of the others mostly posted news.</li></ul>
 <h2>Google, through chromint</h2>
 <p><a href="https://apify.com/nextgensda/chromint-mcp">chromint</a> fetches pages rather than posts, so it isn't in the charts.</p>
