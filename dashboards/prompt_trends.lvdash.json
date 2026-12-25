@@ -4,21 +4,35 @@
    "name": "kpis",
    "displayName": "kpis",
    "queryLines": [
-    "SELECT (SELECT count(*) FROM gold_items) AS texts, max(IF(source_name = 'Real ChatGPT chats', visual_share, NULL)) AS real_visual, max(IF(source_name = 'Google', visual_share, NULL)) AS google_visual, (SELECT max(share) FROM gold_theme_share WHERE source_name = 'Real ChatGPT chats' AND theme = 'Learning and questions') AS real_learning FROM gold_visual_share "
-   ]
-  },
-  {
-   "name": "themes",
-   "displayName": "themes",
-   "queryLines": [
-    "SELECT source_name, theme, share, n FROM gold_theme_share WHERE theme <> 'Unclear' "
+    "SELECT (SELECT count(*) FROM gold_items) AS texts, (SELECT max(visual_share) FROM gold_visual_share WHERE source_name = 'Real ChatGPT chats') AS real_visual, (SELECT avg(IF(output_type IN ('image', 'video'), 1, 0)) FROM gold_items WHERE ask AND neutral_arm AND chatgpt_only AND source = 'instagram' AND exists(found_by, f -> lower(f) NOT LIKE '%prompt%')) AS instagram_visual, (SELECT sum(IF(kind = 'explain', n, 0)) / sum(n) FROM gold_details WHERE source = 'wildchat') AS explain "
    ]
   },
   {
    "name": "visual",
    "displayName": "visual",
    "queryLines": [
-    "SELECT source_name, visual_share, n FROM gold_visual_share ORDER BY visual_share DESC "
+    "SELECT source_name, searches, avg(IF(output_type IN ('image', 'video'), 1, 0)) AS visual_share, count(*) AS n FROM (SELECT source_name, output_type, explode(IF(source = 'wildchat', array('Real chats'), array_distinct(transform(found_by, f -> IF(lower(f) LIKE '%prompt%', 'Search says \"prompt\"', 'Other searches'))))) AS searches FROM gold_items WHERE ask AND neutral_arm AND chatgpt_only AND source <> 'facebook') GROUP BY 1, 2 "
+   ]
+  },
+  {
+   "name": "asks",
+   "displayName": "asks",
+   "queryLines": [
+    "SELECT CASE kind WHEN 'explain' THEN 'Explain or answer something' WHEN 'write_new' THEN 'Write something new' WHEN 'summarise' THEN 'Summarise or pull out facts' WHEN 'translate' THEN 'Translate' WHEN 'rewrite' THEN 'Fix or reword my text' WHEN 'write_code' THEN 'Write code' WHEN 'chat' THEN 'Chat or role-play' WHEN 'fix_code' THEN 'Fix or explain code' WHEN 'advise' THEN 'Give advice' WHEN 'solve' THEN 'Solve a problem' WHEN 'brainstorm' THEN 'Give ideas or lists' WHEN 'make_media' THEN 'Make or describe media' END AS label, sum(n) / (SELECT sum(n) FROM gold_details WHERE source = 'wildchat') AS share FROM gold_details WHERE source = 'wildchat' AND kind <> 'other' GROUP BY 1 ORDER BY 2 DESC "
+   ]
+  },
+  {
+   "name": "stuck",
+   "displayName": "stuck",
+   "queryLines": [
+    "SELECT CASE kind WHEN 'wrong_output' THEN 'The result isn\\'t what I asked for' WHEN 'how_others_use' THEN 'How do other people use it?' WHEN 'getting_started' THEN 'Where do I start?' WHEN 'setup_or_bug' THEN 'It\\'s broken, or I can\\'t set it up' WHEN 'choose_tool' THEN 'Which tool should I pick?' WHEN 'need_prompt' THEN 'I need a prompt for this' WHEN 'limits_cost' THEN 'Limits and cost' WHEN 'blocked' THEN 'It refuses or blocks me' WHEN 'trust_privacy' THEN 'Is it private or allowed?' WHEN 'got_worse' THEN 'It got worse' END AS label, count(*) / sum(count(*)) OVER () AS share FROM gold_items g JOIN details d USING (text_id) WHERE g.source = 'reddit' AND g.signal = 'help_request' AND d.kind NOT IN ('not_ai_help', 'other') AND NOT exists(found_by, f -> lower(f) LIKE '%prompt%') GROUP BY 1 ORDER BY 2 DESC "
+   ]
+  },
+  {
+   "name": "themes",
+   "displayName": "themes",
+   "queryLines": [
+    "SELECT source_name, theme, row_number() OVER (PARTITION BY source_name ORDER BY n DESC, theme) AS place FROM gold_theme_share WHERE theme <> 'Unclear' "
    ]
   },
   {
@@ -48,9 +62,9 @@
       "name": "title",
       "multilineTextboxSpec": {
        "lines": [
-        "# What people post about AI vs. what they ask it\n",
+        "# People share prompts for pictures. They ask AI to explain things.\n",
         "\n",
-        "Prompts and AI posts from Reddit, TikTok, Instagram, Facebook and Google, compared with real ChatGPT chats (WildChat, 2023-2025). Labels are AI-generated: a second AI reader agreed on 76% of themes and 88% of image/video calls in a 180-text check. No human check yet."
+        "Posts and searches about AI from Reddit, TikTok, Instagram, Facebook and Google, compared with real ChatGPT chats (WildChat, 2023-2025). An AI labelled every text. I checked 100 at random without seeing its answers, and we agreed on picture or video for 91%. The AI misses some, so those shares are probably a little low, mostly on Google."
        ]
       }
      },
@@ -130,21 +144,21 @@
        "encodings": {
         "value": {
          "fieldName": "real_visual",
-         "displayName": "Real chats: image or video",
+         "displayName": "Real chats: picture or video",
          "format": {
           "type": "number-percent",
           "decimalPlaces": {
            "type": "max",
-           "places": 1
+           "places": 0
           }
          }
         }
        },
        "frame": {
         "showTitle": true,
-        "title": "Real chats: image or video",
+        "title": "Real chats: picture or video",
         "showDescription": true,
-        "description": "Share of ChatGPT messages"
+        "description": "Share of real ChatGPT chats"
        }
       }
      },
@@ -157,7 +171,7 @@
     },
     {
      "widget": {
-      "name": "kpi-google",
+      "name": "kpi-instagram",
       "queries": [
        {
         "name": "main_query",
@@ -165,8 +179,8 @@
          "datasetName": "kpis",
          "fields": [
           {
-           "name": "google_visual",
-           "expression": "`google_visual`"
+           "name": "instagram_visual",
+           "expression": "`instagram_visual`"
           }
          ],
          "disaggregated": true
@@ -178,8 +192,8 @@
        "widgetType": "counter",
        "encodings": {
         "value": {
-         "fieldName": "google_visual",
-         "displayName": "Google: image or video",
+         "fieldName": "instagram_visual",
+         "displayName": "Instagram: picture or video",
          "format": {
           "type": "number-percent",
           "decimalPlaces": {
@@ -191,9 +205,9 @@
        },
        "frame": {
         "showTitle": true,
-        "title": "Google: image or video",
+        "title": "Instagram: picture or video",
         "showDescription": true,
-        "description": "ChatGPT searches only"
+        "description": "ChatGPT searches without the word prompt"
        }
       }
      },
@@ -206,7 +220,7 @@
     },
     {
      "widget": {
-      "name": "kpi-learning",
+      "name": "kpi-explain",
       "queries": [
        {
         "name": "main_query",
@@ -214,8 +228,8 @@
          "datasetName": "kpis",
          "fields": [
           {
-           "name": "real_learning",
-           "expression": "`real_learning`"
+           "name": "explain",
+           "expression": "`explain`"
           }
          ],
          "disaggregated": true
@@ -227,8 +241,8 @@
        "widgetType": "counter",
        "encodings": {
         "value": {
-         "fieldName": "real_learning",
-         "displayName": "Real chats: learning",
+         "fieldName": "explain",
+         "displayName": "Real chats: explain or answer",
          "format": {
           "type": "number-percent",
           "decimalPlaces": {
@@ -240,9 +254,9 @@
        },
        "frame": {
         "showTitle": true,
-        "title": "Real chats: learning",
+        "title": "Real chats: explain or answer",
         "showDescription": true,
-        "description": "Learning and questions, the top theme"
+        "description": "The most common request"
        }
       }
      },
@@ -251,6 +265,291 @@
       "y": 3,
       "width": 3,
       "height": 3
+     }
+    },
+    {
+     "widget": {
+      "name": "visual-bar",
+      "queries": [
+       {
+        "name": "main_query",
+        "query": {
+         "datasetName": "visual",
+         "fields": [
+          {
+           "name": "source_name",
+           "expression": "`source_name`"
+          },
+          {
+           "name": "searches",
+           "expression": "`searches`"
+          },
+          {
+           "name": "visual_share",
+           "expression": "`visual_share`"
+          }
+         ],
+         "disaggregated": true
+        }
+       }
+      ],
+      "spec": {
+       "version": 3,
+       "widgetType": "bar",
+       "encodings": {
+        "x": {
+         "fieldName": "visual_share",
+         "displayName": "Picture or video share",
+         "scale": {
+          "type": "quantitative"
+         },
+         "format": {
+          "type": "number-percent",
+          "decimalPlaces": {
+           "type": "max",
+           "places": 0
+          }
+         }
+        },
+        "y": {
+         "fieldName": "source_name",
+         "displayName": "Source",
+         "scale": {
+          "type": "categorical",
+          "sort": {
+           "by": "custom-order",
+           "orderedValues": [
+            "Google",
+            "TikTok",
+            "Instagram",
+            "Reddit",
+            "Real ChatGPT chats"
+           ]
+          }
+         },
+         "axis": {
+          "hideTitle": true
+         }
+        },
+        "color": {
+         "fieldName": "searches",
+         "displayName": "Found by",
+         "scale": {
+          "type": "categorical",
+          "sort": {
+           "by": "custom-order",
+           "orderedValues": [
+            "Search says \"prompt\"",
+            "Other searches",
+            "Real chats"
+           ]
+          },
+          "mappings": [
+           {
+            "value": "Search says \"prompt\"",
+            "color": "#0072B2"
+           },
+           {
+            "value": "Other searches",
+            "color": "#9AA5B1"
+           },
+           {
+            "value": "Real chats",
+            "color": "#D55E00"
+           }
+          ]
+         }
+        },
+        "label": {
+         "show": true
+        }
+       },
+       "frame": {
+        "showTitle": true,
+        "title": "ChatGPT only: how much is about making a picture or video",
+        "showDescription": true,
+        "description": "Searching for prompts brings up more pictures. The other searches found only 59 to 123 texts per site."
+       },
+       "mark": {
+        "layout": "group"
+       }
+      }
+     },
+     "position": {
+      "x": 0,
+      "y": 6,
+      "width": 12,
+      "height": 7
+     }
+    },
+    {
+     "widget": {
+      "name": "asks",
+      "queries": [
+       {
+        "name": "main_query",
+        "query": {
+         "datasetName": "asks",
+         "fields": [
+          {
+           "name": "label",
+           "expression": "`label`"
+          },
+          {
+           "name": "share",
+           "expression": "`share`"
+          }
+         ],
+         "disaggregated": true
+        }
+       }
+      ],
+      "spec": {
+       "version": 3,
+       "widgetType": "bar",
+       "encodings": {
+        "x": {
+         "fieldName": "share",
+         "displayName": "Share",
+         "scale": {
+          "type": "quantitative"
+         },
+         "format": {
+          "type": "number-percent",
+          "decimalPlaces": {
+           "type": "max",
+           "places": 0
+          }
+         }
+        },
+        "y": {
+         "fieldName": "label",
+         "displayName": "Kind",
+         "scale": {
+          "type": "categorical",
+          "sort": {
+           "by": "custom-order",
+           "orderedValues": [
+            "Explain or answer something",
+            "Write something new",
+            "Summarise or pull out facts",
+            "Translate",
+            "Fix or reword my text",
+            "Write code",
+            "Chat or role-play",
+            "Fix or explain code",
+            "Give advice",
+            "Solve a problem",
+            "Give ideas or lists",
+            "Make or describe media"
+           ]
+          }
+         },
+         "axis": {
+          "hideTitle": true
+         }
+        },
+        "label": {
+         "show": true
+        }
+       },
+       "frame": {
+        "showTitle": true,
+        "title": "What people want done in real chats",
+        "showDescription": true,
+        "description": "Each chat counts once, by its first request."
+       }
+      }
+     },
+     "position": {
+      "x": 0,
+      "y": 13,
+      "width": 6,
+      "height": 8
+     }
+    },
+    {
+     "widget": {
+      "name": "stuck",
+      "queries": [
+       {
+        "name": "main_query",
+        "query": {
+         "datasetName": "stuck",
+         "fields": [
+          {
+           "name": "label",
+           "expression": "`label`"
+          },
+          {
+           "name": "share",
+           "expression": "`share`"
+          }
+         ],
+         "disaggregated": true
+        }
+       }
+      ],
+      "spec": {
+       "version": 3,
+       "widgetType": "bar",
+       "encodings": {
+        "x": {
+         "fieldName": "share",
+         "displayName": "Share",
+         "scale": {
+          "type": "quantitative"
+         },
+         "format": {
+          "type": "number-percent",
+          "decimalPlaces": {
+           "type": "max",
+           "places": 0
+          }
+         }
+        },
+        "y": {
+         "fieldName": "label",
+         "displayName": "Kind",
+         "scale": {
+          "type": "categorical",
+          "sort": {
+           "by": "custom-order",
+           "orderedValues": [
+            "The result isn't what I asked for",
+            "Where do I start?",
+            "It's broken, or I can't set it up",
+            "Which tool should I pick?",
+            "How do other people use it?",
+            "I need a prompt for this",
+            "Limits and cost",
+            "It refuses or blocks me",
+            "Is it private or allowed?",
+            "It got worse"
+           ]
+          }
+         },
+         "axis": {
+          "hideTitle": true
+         }
+        },
+        "label": {
+         "show": true
+        }
+       },
+       "frame": {
+        "showTitle": true,
+        "title": "Where people get stuck",
+        "showDescription": true,
+        "description": "Reddit posts asking for help with AI, leaving out searches that say prompt."
+       }
+      }
+     },
+     "position": {
+      "x": 6,
+      "y": 13,
+      "width": 6,
+      "height": 8
      }
     },
     {
@@ -271,8 +570,8 @@
            "expression": "`theme`"
           },
           {
-           "name": "share",
-           "expression": "`share`"
+           "name": "place",
+           "expression": "`place`"
           }
          ],
          "disaggregated": true
@@ -306,7 +605,7 @@
         },
         "y": {
          "fieldName": "theme",
-         "displayName": "Theme",
+         "displayName": "Subject",
          "scale": {
           "type": "categorical"
          },
@@ -315,21 +614,17 @@
          }
         },
         "color": {
-         "fieldName": "share",
-         "displayName": "Share of source",
+         "fieldName": "place",
+         "displayName": "Rank",
          "format": {
-          "type": "number-percent",
-          "decimalPlaces": {
-           "type": "max",
-           "places": 0
-          }
+          "type": "number-plain"
          },
          "scale": {
           "type": "quantitative",
           "colorRamp": {
            "mode": "custom-sequential",
-           "start": "#E6F1FA",
-           "end": "#0B4A7D"
+           "start": "#0B4A7D",
+           "end": "#E6F1FA"
           }
          }
         },
@@ -339,96 +634,17 @@
        },
        "frame": {
         "showTitle": true,
-        "title": "What each source is about",
+        "title": "Rough ranking of subjects in each source (1 = most common)",
         "showDescription": true,
-        "description": "Share of texts within each source. Facebook reflects 15 chosen pages, many of them photo-prompt pages."
+        "description": "Ranks, not percentages: the AI and I agreed on only 52% of subjects in a first check. Facebook is 15 chosen pages."
        }
       }
      },
      "position": {
       "x": 0,
-      "y": 6,
+      "y": 21,
       "width": 12,
       "height": 7
-     }
-    },
-    {
-     "widget": {
-      "name": "visual-bar",
-      "queries": [
-       {
-        "name": "main_query",
-        "query": {
-         "datasetName": "visual",
-         "fields": [
-          {
-           "name": "source_name",
-           "expression": "`source_name`"
-          },
-          {
-           "name": "visual_share",
-           "expression": "`visual_share`"
-          }
-         ],
-         "disaggregated": true
-        }
-       }
-      ],
-      "spec": {
-       "version": 3,
-       "widgetType": "bar",
-       "encodings": {
-        "x": {
-         "fieldName": "visual_share",
-         "displayName": "Image or video share",
-         "scale": {
-          "type": "quantitative"
-         },
-         "format": {
-          "type": "number-percent",
-          "decimalPlaces": {
-           "type": "max",
-           "places": 0
-          }
-         }
-        },
-        "y": {
-         "fieldName": "source_name",
-         "displayName": "Source",
-         "scale": {
-          "type": "categorical",
-          "sort": {
-           "by": "custom-order",
-           "orderedValues": [
-            "TikTok",
-            "Google",
-            "Instagram",
-            "Reddit",
-            "Real ChatGPT chats"
-           ]
-          }
-         },
-         "axis": {
-          "hideTitle": true
-         }
-        },
-        "label": {
-         "show": true
-        }
-       },
-       "frame": {
-        "showTitle": true,
-        "title": "ChatGPT only: how much is about images or video",
-        "showDescription": true,
-        "description": "Likely an undercount for Google and social posts: many never say what is being made."
-       }
-      }
-     },
-     "position": {
-      "x": 0,
-      "y": 13,
-      "width": 6,
-      "height": 6
      }
     },
     {
@@ -508,9 +724,9 @@
       }
      },
      "position": {
-      "x": 6,
-      "y": 13,
-      "width": 6,
+      "x": 0,
+      "y": 28,
+      "width": 12,
       "height": 6
      }
     },
@@ -569,7 +785,7 @@
      },
      "position": {
       "x": 0,
-      "y": 19,
+      "y": 34,
       "width": 12,
       "height": 8
      }
