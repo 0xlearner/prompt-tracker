@@ -4,11 +4,11 @@ What prompts do people share, search for and sell, and how does that differ from
 actually ask AI? Collected with [Apify](https://apify.com/nextgensda) actors built by this
 project's author, stored as Delta tables in Databricks.
 
-Status: first full run (December 2026). Labels are model-generated. I personally checked 200 random labels without
-seeing the model's answers. We agreed on whether a picture or video is being made for 82%, and on the subject for 52%.
-After I rewrote the instructions and relabelled everything with a different model, picture/video agreement on the same
-200 texts rose to 90%. A check on 100 new texts is next. Subjects stay a rough guide, so the report ranks them instead of
-giving percentages.
+Status: first full run (December 2026). Labels are model-generated. I personally checked 100 random labels without
+seeing the model's answers, and we agreed on whether a picture or video is being made for 91% (likely range 84% to 95%).
+The model found 36 picture or video texts where I found 43, so those shares are probably a little low, mostly on Google.
+Those labels came from a second attempt: I checked 200 other texts first, agreed on only 82%, and rewrote the
+instructions. Subjects matched on just 52% in that first check, so the report ranks them instead of giving percentages.
 
 ## Run
 
