@@ -6,7 +6,9 @@ project's author, stored as Delta tables in Databricks.
 
 Status: first full run (December 2026). Labels are model-generated. A second AI reader (Claude, 180 texts,
 labelled before seeing the model's answers) agreed on 76% of themes, 72% of categories, 68% of signals and
-88% of image/video calls. No human has checked them yet, and the model tends to miss images.
+88% of image/video calls. A person then checked 200 random labels without seeing
+the model's answers: they agreed on 52% of themes, and on whether a picture or video is being made for 82%. The model
+found 45 picture or video texts where the person found 72, so picture and video shares here are probably too low.
 
 ## Run
 
