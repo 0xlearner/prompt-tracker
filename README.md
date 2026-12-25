@@ -4,11 +4,11 @@ What prompts do people share, search for and sell, and how does that differ from
 actually ask AI? Collected with [Apify](https://apify.com/nextgensda) actors built by this
 project's author, stored as Delta tables in Databricks.
 
-Status: first full run (December 2026). Labels are model-generated. A second AI reader (Claude, 180 texts,
-labelled before seeing the model's answers) agreed on 76% of themes, 72% of categories, 68% of signals and
-88% of image/video calls. A person then checked 200 random labels without seeing
-the model's answers: they agreed on 52% of themes, and on whether a picture or video is being made for 82%. The model
-found 45 picture or video texts where the person found 72, so picture and video shares here are probably too low.
+Status: first full run (December 2026). Labels are model-generated. I personally checked 200 random labels without
+seeing the model's answers. We agreed on whether a picture or video is being made for 82%, and on the subject for 52%.
+After I rewrote the instructions and relabelled everything with a different model, picture/video agreement on the same
+200 texts rose to 90%. A check on 100 new texts is next. Subjects stay a rough guide, so the report ranks them instead of
+giving percentages.
 
 ## Run
 
@@ -38,9 +38,9 @@ After collecting Google results pages, run `python3 -m prompt_tracker.serp` befo
 ## Check the labels by hand
 
 ```bash
-python3 tools/check_labels.py sample   # once: 200 random texts, 40 per source
+python3 tools/check_labels.py sample   # once: 100 new random texts, 20 per source
 python3 tools/check_labels.py          # answer at http://127.0.0.1:8765, with the AI's labels hidden
-python3 tools/check_labels.py score    # agreement per source, and the most common mismatches
+python3 tools/check_labels.py score    # agreement per source, for each round of checking
 ```
 
 If agreement is low, change the prompt in `sql/02_classify.sql.tmpl`, relabel, and check a new sample, not the same one.

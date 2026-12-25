@@ -11,7 +11,8 @@ from concurrent.futures import ThreadPoolExecutor
 from .collect import ROOT
 from .sql import statements
 
-MODEL, LIMIT = "databricks-meta-llama-3-3-70b-instruct", 250
+# The first pass uses the model that agreed best with 200 hand-checked texts; it reasons first, so it needs more tokens.
+FIRST, SECOND, LIMIT = ("databricks-qwen35-122b-a10b", 1500), ("databricks-meta-llama-3-3-70b-instruct", 300), 250
 KINDS = {
     "reddit": ["choose_tool", "wrong_output", "need_prompt", "how_others_use", "getting_started", "setup_or_bug",
                "limits_cost", "got_worse", "blocked", "trust_privacy", "not_ai_help", "other"],
@@ -21,8 +22,9 @@ KINDS = {
 
 def shard(i, n, template, extra):
     done = 0
+    model, max_tokens = SECOND if extra else FIRST
     while True:
-        sql = template.substitute(model=MODEL, max_tokens=300, shards=n, shard=i, limit=LIMIT, **extra)
+        sql = template.substitute(model=model, max_tokens=max_tokens, shards=n, shard=i, limit=LIMIT, **extra)
         r = subprocess.run(["databricks", "experimental", "aitools", "tools", "query", statements(sql)[0],
                             "--profile", "prompt-tracker"], capture_output=True, text=True)
         if r.returncode:

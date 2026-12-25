@@ -11,7 +11,7 @@ from prompt_tracker.sql import statements
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from bait import is_bait  # noqa: E402
-from check_labels import compare  # noqa: E402
+from check_labels import visual  # noqa: E402
 
 
 class Core(unittest.TestCase):
@@ -21,11 +21,11 @@ class Core(unittest.TestCase):
         for text in ("Leave a comment and I'll share more", 'Someone will comment "wow" on this', "Type your idea and get a video"):
             self.assertFalse(is_bait(text), text)
 
-    def test_label_check_counts_only_finished_answers(self):
-        key = {i: {"source": "Google", "theme": "Video", "make": m} for i, m in zip("abc", ("image", "code", "text"))}
-        out, misses = compare(key, {"a": {"theme": "Video", "make": "video"}, "b": {"theme": "Unclear", "make": "unclear"}, "c": {"theme": "Video"}})
-        self.assertEqual((out["theme"]["All"], out["make"]["Google"]), ([1, 2], [1, 2]))
-        self.assertIn(("make", "something else", "can't tell"), misses)
+    def test_label_check_compares_picture_or_video(self):
+        key = {i: {"source": "Google", "make": m} for i, m in zip("abc", ("image", "unclear", "other"))}
+        out = visual(key, {"a": {"make": "video"}, "b": {"make": "image"}, "c": {"make": "unclear"}})
+        self.assertEqual(dict(out["All"]), {"n": 3, "agree": 2, "ai": 1, "you": 2, "both": 1})
+        self.assertEqual(out["Google"], out["All"])
 
     def budget(self):
         return Budget(Path(tempfile.mkdtemp()) / "l.jsonl", 10, {"meta": 3})

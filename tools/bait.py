@@ -10,6 +10,7 @@ RAW = Path(__file__).resolve().parents[1] / "data" / "raw"
 FILES = {"Instagram": ["full/instagram_*/*.jsonl", "pilot/instagram/*.jsonl"],
          "TikTok": ["tiktok_rerun/*/*.jsonl"], "Facebook": ["full/facebook/*.jsonl", "pilot/facebook/*.jsonl"]}
 FIELD = {"Instagram": "caption", "TikTok": "desc", "Facebook": "text"}
+SEARCH = {"Instagram": "source", "TikTok": "searchQuery"}
 OWNER = {"Instagram": "ownerUsername", "TikTok": "authorUniqueId", "Facebook": "pageName"}
 QUOTED = re.compile(r"\b(?:comment|type|drop|write|reply)\b(?:\s+(?:the\s+word|down|below|me|with|the|word|a|just|only))*"
                     r"\s*[:\-–—👉➡️]*\s*[\"“”„«'‘*]+\s*[^\"“”»'’*\n]{1,30}[\"“”»'’*]+", re.I)
@@ -33,10 +34,15 @@ def count():
                     p = json.loads(json.loads(line)["payload"])
                     text = p.get(FIELD[source]) or ""
                     if len(text.strip()) >= 3:
-                        seen[" ".join(text.lower().split())] = (text, p.get(OWNER[source]))
-        hits = [o for t, o in seen.values() if is_bait(t)]
+                        key = " ".join(text.lower().split())
+                        kinds = seen[key][2] if key in seen else set()  # a caption can turn up in both kinds of search
+                        seen[key] = (text, p.get(OWNER[source]), kinds | {"prompt" in (p.get(SEARCH.get(source)) or "").lower()})
+        hits = [o for t, o, _ in seen.values() if is_bait(t)]
+        split = {name: [is_bait(t) for t, _, kinds in seen.values() if flag in kinds]
+                 for name, flag in (("prompt_search", True), ("other_search", False))}
         out.append({"source_name": source, "posts": len(seen), "bait": len(hits),
-                    "accounts": len({o for _, o in seen.values()}), "bait_accounts": len(set(hits))})
+                    "accounts": len({o for _, o, _ in seen.values()}), "bait_accounts": len(set(hits)),
+                    **({k: [sum(v), len(v)] for k, v in split.items()} if source in SEARCH else {})})
     return out
 
 

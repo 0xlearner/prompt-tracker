@@ -22,7 +22,7 @@ CSS = f"""@font-face{{font-family:SG;src:url(file://{fonts}/space-grotesk/files/
 h1{{font-size:52px;letter-spacing:-.02em;margin:24px 0 6px}}.sub{{color:#8d9a93}}.main{{flex:1;display:flex;flex-direction:column;justify-content:center}}
 .note{{font-size:22px;color:#8d9a93;margin-bottom:20px}}.foot{{font-size:22px;border-top:1px solid #2a302d;padding-top:22px}}
 .row{{display:grid;grid-template-columns:250px 1fr;align-items:center;height:var(--h)}}.row div{{display:flex;align-items:center;gap:16px;font-weight:700;font-size:32px}}
-.row i{{height:calc(var(--h) - 20px);background:#56635c;border-radius:0 4px 4px 0;min-width:6px}}.row i.a{{background:#c6f36b}}
+.row i{{flex:none;height:calc(var(--h) - 20px);background:#56635c;border-radius:0 4px 4px 0;min-width:6px}}.row i.a{{background:#c6f36b}}
 table{{border-collapse:separate;border-spacing:4px;width:100%}}th{{font-weight:500;text-align:left;font-size:26px}}thead th{{text-align:center;color:#8d9a93;padding-bottom:6px}}
 td{{text-align:center;height:58px;border-radius:5px;font-weight:600;font-size:27px}}"""
 
@@ -38,28 +38,34 @@ def draw(name, tag, title, sub, main, note, foot):
         Image.open(t / "c.png").convert("RGB").save(out / f"{name}.webp", quality=90, method=6)
 
 
-def bars(rows, h):
+def bars(rows, h, wide=82):
     top = max(v for _, v, _, _ in rows)
-    return "".join(f"<div class=row style='--h:{h}px'><span>{n}</span><div><i class='{'a' if hit else ''}' style='width:{v / top * 82:.1f}%'></i>{label}</div></div>" for n, v, label, hit in rows)
+    return "".join(f"<div class=row style='--h:{h}px'><span>{n}</span><div><i class='{'a' if hit else ''}' style='width:{v / top * wide:.1f}%'></i>{label}</div></div>" for n, v, label, hit in rows)
 
 
-share = {(r["source_name"], r["theme"]): float(r["share"]) for r in d["themes"]}
-cols = [REAL, "Google", "Reddit", "TikTok", "Instagram"]
+count = {(r["source_name"], r["theme"]): int(r["n"]) for r in d["themes"]}
+cols, named = [REAL, "Google", "Reddit", "TikTok", "Instagram"], [t for t in THEMES if t != "Unclear"]
+order = {c: sorted(named, key=lambda t: -count.get((c, t), 0)) for c in cols}
 
 
-def cell(v):
-    a = min(v / 0.38, 1)
-    return f"<td style='background:rgba(198,243,107,{a * .95 + .03:.2f});color:{'#080a09' if a > .55 else '#eef2ef'}'>{pct(v)}</td>"
+def cell(c, t):
+    k = order[c].index(t) + 1
+    a = {1: .95, 2: .6, 3: .35}.get(k, .04)
+    return f"<td style='background:rgba(198,243,107,{a});color:{'#080a09' if a > .55 else '#eef2ef'}'>{k}</td>"
 
 
 heat = "<table><thead><tr><th></th>" + "".join(f"<th>{'Real chats' if c == REAL else c}</th>" for c in cols) + "</tr></thead>" + "".join(
-    f"<tr><th>{t}</th>" + "".join(cell(share.get((c, t), 0)) for c in cols) + "</tr>" for t in THEMES if t != "Unclear") + "</table>"
-draw("themes", "AI: POSTS VS REAL USE", "<em>77%</em> of real chats: learning, writing, coding", "Share of texts by theme, for each source.", heat,
-     "Columns add up to slightly under 100%: a few texts were unclear.", "2,901 chats · 10,029 posts and searches · Dec 2026")
-vis = sorted((r for r in d["visual"] if r["source_name"] != "Facebook"), key=lambda r: -float(r["visual_share"]))
-draw("visual-share", "CHATGPT ONLY", "Pictures: <em>2%</em> of real chats, 23% of Google searches", "Share of texts about making images or video. Searches that named ChatGPT only.",
-     bars([("Real chats" if r["source_name"] == REAL else r["source_name"], float(r["visual_share"]), pct(float(r["visual_share"])), r["source_name"] == REAL) for r in vis], 84),
-     "Real chats are from 2023 to April 2025 and mostly text, so today's share is probably higher.", " · ".join(f"{'Chats' if r['source_name'] == REAL else r['source_name']} {int(r['n']):,}" for r in vis))
+    f"<tr><th>{t}</th>" + "".join(cell(c, t) for c in cols) + "</tr>" for t in named) + "</table>"
+total = {r["source_name"]: int(r["n"]) for r in d["labelled"]}
+posts = sum(total[c] for c in cols[1:])
+draw("themes", "AI: POSTS VS REAL USE", "Real chats: <em>questions</em>, writing, coding", "Rough ranking of subjects in each source. 1 is the most common.", heat,
+     "The AI's subject labels are only roughly right, so neighbouring ranks could swap.", f"{total[REAL]:,} chats · {posts:,} posts and searches · Dec 2026")
+split = {(r["source_name"], str(r["prompt_search"]) == "true"): int(r["v"]) / int(r["n"]) for r in d["visual_split"]}
+real = float(next(r["visual_share"] for r in d["visual"] if r["source_name"] == REAL))
+rows = sorted((v, s) for (s, flag), v in split.items() if not flag)[::-1]
+draw("visual-share", "CHATGPT ONLY", f"Pictures: <em>{pct(real)}</em> of real chats, {pct(rows[-2][0])} to {pct(rows[0][0])} on three sites", "Share of texts about making a picture or video, from searches without the word “prompt”.",
+     bars([(s, v, f"{pct(v)} <span style='color:#8d9a93;font-weight:400;font-size:26px'>{pct(split[s, True])} if it says “prompt”</span>", False) for v, s in rows] + [("Real chats", real, pct(real), True)], 84, 50),
+     "Small samples: 59 to 123 texts per site. Reddit is too close to real chats to call.", "ChatGPT searches · Dec 2026")
 tools = {}
 for r in d["tools"]:
     tools[r["tool"]] = tools.get(r["tool"], 0) + int(r["posts"])

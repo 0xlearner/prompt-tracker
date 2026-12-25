@@ -23,6 +23,10 @@ QUERIES = {
     "labelled": f"SELECT source_name, count(*) AS n FROM {G}.gold_items GROUP BY 1",
     "themes": f"SELECT source_name, theme, n, share FROM {G}.gold_theme_share",
     "visual": f"SELECT source_name, n, visual_share, unclear_share FROM {G}.gold_visual_share",
+    # ChatGPT-only, split by whether the search itself contained "prompt". A post found both ways counts in both.
+    "visual_split": f"SELECT source_name, k, count(*) AS n, count_if(output_type IN ('image', 'video')) AS v FROM (SELECT *, "
+                    f"explode(array_distinct(transform(found_by, f -> lower(f) LIKE '%prompt%'))) AS k FROM {G}.gold_items "
+                    "WHERE ask AND neutral_arm AND chatgpt_only AND source NOT IN ('wildchat', 'facebook')) GROUP BY 1, 2",
     "tools": f"SELECT source_name, tool, posts FROM {G}.gold_tool_mentions",
     "related": f"SELECT phrase, found_on_searches AS n FROM {G}.gold_related_searches "
                "WHERE kind = 'People also search for' ORDER BY n DESC, phrase LIMIT 12",
@@ -35,6 +39,7 @@ QUERIES = {
 
 COLUMNS = {"labelled": ["source_name", "n"], "themes": ["source_name", "theme", "n", "share"],
            "visual": ["source_name", "n", "visual_share", "unclear_share"], "tools": ["source_name", "tool", "posts"],
+           "visual_split": ["source_name", "prompt_search", "n", "v"],
            "related": ["phrase", "n"], "asks": ["category", "kind", "n"], "stuck": ["kind", "n"],
            "full_prompt": ["source_name", "n", "full"]}
 
@@ -135,16 +140,24 @@ def bar(width, label, cls="", tip=""):
 def trends(d):
     n = {r["source_name"]: int(r["n"]) for r in d["labelled"]}
     share = {(r["source_name"], r["theme"]): (float(r["share"]), int(r["n"])) for r in d["themes"]}
-    top = max(s for s, _ in share.values())
-    heat = "".join(f"<tr><th scope=row>{t}</th>" + "".join(
-        (lambda s, k: f'<td title="{e(src)}: {k:,} texts" style="background:color-mix(in srgb,var(--s1) {s / top * 65:.0f}%,var(--card))">{pct(s)}</td>')(
-            *share.get((src, t), (0, 0))) for src in SOURCES) + "</tr>" for t in THEMES)
+    # Subjects are ranked, not measured: people and the AI often disagree on them.
+    named = [x for x in THEMES if x != "Unclear"]
+    order = {s: sorted(named, key=lambda x: -share.get((s, x), (0, 0))[1]) for s in SOURCES}
+    def cell(s, x):
+        k = order[s].index(x) + 1
+        return f'<td style="background:color-mix(in srgb,var(--s1) {max(0, 4 - k) * 18}%,var(--card))">{k}</td>'
+    heat = "".join(f"<tr><th scope=row>{x}</th>" + "".join(cell(s, x) for s in SOURCES) + "</tr>" for x in named)
     base = {s: sum(k for (a, _), (_, k) in share.items() if a == s) for s in SOURCES}
-    vis = sorted(((r["source_name"], float(r["visual_share"]), int(r["n"]), float(r["unclear_share"])) for r in d["visual"] if r["source_name"] != "Facebook"),
-                 key=lambda x: -x[1])
-    vbars = "".join(f"<div>{e(s)}</div><div class=bar title=\"{e(s)}: {p:.1%} picture or video, {u:.1%} can't tell, of {k:,}\"><i class='{'b' if s == REAL else ''}' style='width:{p * 80:.1f}%'></i>"
-                    f"<i class=g style='width:{u * 80:.1f}%'></i><span><b>{p:.0%}</b> <small>+ {u:.0%} can't tell</small></span></div>" for s, p, k, u in vis)
-    vrange = "; ".join(f"{s} {wilson(p, k)[0]:.0%}–{wilson(p, k)[1]:.0%} ({k:,} texts)" for s, p, k, _ in vis)
+    seen = {r["source_name"]: float(r["visual_share"]) for r in d["visual"]}
+    split = {(r["source_name"], str(r["prompt_search"]) == "true"): (int(r["v"]), int(r["n"])) for r in d["visual_split"]}
+    def vbar(cls, v, k, what):
+        return f"<div class=bar title='{v} of {k:,} {what}'><i class='{cls}' style='width:{v / k * 200:.1f}%'></i><span><b>{pct(v / k)}</b> <small>of {k:,}</small></span></div>"
+    vorder = sorted({s for s, _ in split}, key=lambda s: -split[s, False][0] / split[s, False][1])
+    real_n = next(int(r["n"]) for r in d["visual"] if r["source_name"] == REAL)
+    vbars = "".join(f"<div>{s}</div><div>{vbar('', *split[s, True], 'texts')}{vbar('g', *split[s, False], 'texts')}</div>" for s in vorder)
+    vbars += f"<div>{REAL}</div>" + vbar("b", round(seen[REAL] * real_n), real_n, "chats")
+    ranges = lambda flag: "; ".join("{} {:.0%}–{:.0%}".format(s, *wilson(split[s, flag][0] / split[s, flag][1], split[s, flag][1])) for s in vorder)
+    other = [split[s, False][0] / split[s, False][1] for s in vorder if s != "Reddit"]
     tools = {}
     for r in d["tools"]:
         tools.setdefault(r["tool"], {})[r["source_name"]] = int(r["posts"])
@@ -154,8 +167,7 @@ def trends(d):
                     f"<i style='width:{sum(v.values()) / big * 78:.1f}%'></i><span><b>{sum(v.values()):,}</b></span></div>" for t, v in rank)
     rel = "".join(f"<tr><td>{e(r['phrase'])}</td><td class=n>{r['n']}</td></tr>" for r in d["related"])
     total = sum(n.values())
-    rs = lambda t: share[(REAL, t)][0]
-    seen = {s: p for s, p, *_ in vis}
+    first, second, third = (x.lower() for x in order[REAL][:3])
     b = {r["source_name"]: r for r in d["bait"]}
     ig, tt = b["Instagram"], b["TikTok"]
     full = next(int(r["full"]) / int(r["n"]) for r in d["full_prompt"] if r["source_name"] == "Instagram")
@@ -169,7 +181,7 @@ def trends(d):
         k = topics[key]
         rows = sorted(((v, ASK[x]) for x, v in k.items() if x != "other"), reverse=True)[:limit]
         return "".join(f"<div>{name}</div>" + bar(v / rows[0][0] * 72, f"<b>{pct(v / sum(k.values()))}</b>", tip=f"{v:,} of {sum(k.values()):,}") for v, name in rows)
-    panels = "".join(f'<div class=topic data-t="{key}"><h3>{name}: {sum(topics[key].values()):,} chats</h3><p class=note>People asked things like:</p>'
+    panels = "".join(f'<div class=topic data-t="{key}"><h3>{name}: roughly {sum(topics[key].values()):,} chats</h3><p class=note>People asked things like:</p>'
                      f'<ul class=quotes>{"".join(f"<li>{e(q)}</li>" for q in qs)}</ul><p class=note>What they wanted done, top four:</p><div class=bars>{asks(key, 4)}</div></div>'
                      for key, name, qs in TOPICS)
     options = "".join(f'<option value="{key}">{name}</option>' for key, name, _ in TOPICS)
@@ -177,26 +189,28 @@ def trends(d):
     srank = sorted(((int(r["n"]), r["kind"]) for r in d["stuck"] if r["kind"] in STUCK), reverse=True)
     stuck = "".join(f"<li><b>{STUCK[k][0]}</b>" + bar(v / srank[0][0] * 72, f"<b>{pct(v / sn)}</b>", tip=f"{v} of {sn}") + f"<p>{e(STUCK[k][1])}</p></li>" for v, k in srank)
     real = round(seen[REAL] * 100)
-    body = f"""<h1>People show off AI pictures. They ask it to explain things.</h1>
+    body = f"""<h1>People share prompts for pictures. They ask AI to explain things.</h1>
 <p class=lead>I compared {total - n[REAL]:,} posts, comments and Google searches about AI with {n[REAL]:,} real ChatGPT conversations, to see what people show off, what they really ask, and where they get stuck.</p>
 <div class="card guess" id=guess hidden><h3><label for=g>Take a guess: out of 100 real ChatGPT chats, how many ask for a picture or a video?</label></h3>
 <output id=gv for=g>25</output><input id=g type=range min=0 max=100 value=25><p><button type=button id=gb>Show me</button></p><p id=ga role=status></p></div>
 <h2>1. What people show off</h2>
 <div class=card><h3>Share about making a picture or video, ChatGPT only</h3><p class=note>Limited to searches that named ChatGPT, so image tools like Midjourney can't tip the result.</p>
-<div class=key><span><i style="background:var(--s1)"></i>Picture or video</span><span><i style="background:var(--s2)"></i>Same, in real chats</span><span><i style="background:var(--s0)"></i>Can't tell from the text</span></div>
-<div class=bars>{vbars}</div><p class=note style="margin:14px 0 0">95% sampling ranges for picture or video: {vrange}.</p></div>
-<p>Judging by posts and searches, AI looks far more visual than it is in real chats. Expect the true gap to differ from this one: the chats are older and mostly text, which lowers their number, and many captions don't say what they're making, which lowers theirs. On Instagram that's half of them.</p>
+<div class=key><span><i style="background:var(--s1)"></i>Searches with the word "prompt"</span><span><i style="background:var(--s0)"></i>Other searches, such as "ChatGPT tips"</span><span><i style="background:var(--s2)"></i>Real chats</span></div>
+<div class=bars>{vbars}</div><p class=note style="margin:14px 0 0">95% sampling ranges. With "prompt": {ranges(True)}. Other searches: {ranges(False)}. A post found both ways counts in both.</p></div>
+<p><b>Searching for "prompt" brings up far more pictures.</b> Without that word, the share was lower on every site. The clearest drop was on Instagram, from {split['Instagram', True][0] / split['Instagram', True][1]:.0%} to {split['Instagram', False][0] / split['Instagram', False][1]:.0%}. So a lot of the "AI is for pictures" feeling comes from people sharing prompts.</p>
+<p>A smaller gap is still there. Google, TikTok and Instagram were at {min(other):.0%} to {max(other):.0%} without the word, against {seen[REAL]:.0%} in real chats. Reddit was too close to the chats to call. The chats are also older and mostly text, which lowers their number.</p>
 <h3>"Comment PROMPT and I'll send it"</h3>
 <div class="card big"><b>{ig['bait'] / ig['posts']:.0%}</b><span>of the Instagram captions I collected ask you to comment a word to be sent something: a prompt, a guide or a link. That's {ig['bait']:,} of {ig['posts']:,} posts, from {ig['bait_accounts']} different accounts. On TikTok it was {tt['bait'] / tt['posts']:.0%}.</span></div>
+<p>My searches push this up a little. It was {ig['prompt_search'][0] / ig['prompt_search'][1]:.0%} on Instagram when the search contained "prompt", and {ig['other_search'][0] / ig['other_search'][1]:.0%} when it didn't.</p>
 <p>The prompt itself is much rarer. Only about {full:.0%} of Instagram posts about using AI had a full prompt in the caption, going by the AI labels. Some may put it in the picture or the comments, which I didn't read.</p>
 <h2>2. What they really ask</h2>
 <div class=card><h3>What people wanted done in {sum(topics['all'].values()):,} real chats</h3><p class=note>Each chat counts once, by its first request.</p><div class=bars>{asks('all', 12)}</div></div>
-<p>By subject, learning and general questions came first ({rs('Learning and questions'):.0%}), then writing and language ({rs('Writing and language'):.0%}) and coding ({rs('Coding and data'):.0%}).</p>
+<p>By subject, the three biggest groups were {first}, {second}, and {third}. That order is rough, because many chats fit more than one subject.</p>
 <div class=card id=topics><p id=pick hidden><label for=t><b>Pick a subject to see what people ask</b></label><br><select id=t>{options}</select></p>{panels}
 <p class=note>Examples are paraphrased and translated from real chats. Small subjects are rough.</p></div>
 <h2>3. Where they get stuck</h2>
 <div class=card><h3>What {sn} Reddit posts asking for help with AI were about</h3><p class=note>From searches like "Claude tips" and "how I use Gemini". The line under each is a paraphrased example.</p><ul class=stuck>{stuck}</ul></div>
-<p>No single problem dominates, and the top five are close enough that their order could change with more posts. But getting AI to do what you asked comes up more than twice as often as needing a prompt. Searches containing the word "prompt" are left out here, because they mostly find people asking for prompts. "How I use" searches probably lift the second row a little.</p>
+<p>No single problem dominates, and the top four are close enough that their order could change with more posts. But getting AI to do what you asked comes up more than twice as often as needing a prompt. Searches containing the word "prompt" are left out here, because they mostly find people asking for prompts. "How I use" searches probably lift "How do other people use it?" a little.</p>
 <h2>What I'd do with this</h2>
 <ul><li><b>If you make AI content:</b> put the whole prompt in the post. On Instagram, few people do.</li>
 <li><b>If you sell prompts:</b> "do this without changing anything else" is a bigger complaint than "I need a prompt". Sell control and examples of the result, not a longer list.</li>
@@ -205,7 +219,7 @@ def trends(d):
 <p>These are my reading of the numbers, not something the data proves.</p>
 <h2>All the figures</h2>
 <details><summary>What each source is about</summary>
-<div class=card><h3>Share of texts by theme</h3><p class=note>Each column adds up to 100%, give or take rounding. Darker means a bigger share.</p>
+<div class=card><h3>Rough ranking of subjects in each source</h3><p class=note>1 is the most common. The top three are shaded. I give ranks instead of percentages because the subject labels are only roughly right. Neighbouring ranks could easily swap.</p>
 <table class=heat><thead><tr><th></th>{''.join(f'<th class=n scope=col>{s}</th>' for s in SOURCES)}</tr></thead><tbody>{heat}</tbody>
 <tfoot><tr><th scope=row>Texts</th>{''.join(f'<th class=n>{base[s]:,}</th>' for s in SOURCES)}</tr></tfoot></table></div>
 <p>Facebook covers 15 pages I chose, many of which exist to share photo prompts. Read that column as "prompt pages on Facebook", not Facebook as a whole.</p></details>
@@ -220,12 +234,14 @@ def trends(d):
 <li><b>Real chats.</b> Random slices of <a href="https://huggingface.co/datasets/allenai/WildChat-4.8M">WildChat-4.8M</a>, conversations people agreed to share between 2023 and 2025 (ODC-BY).</li>
 <li><b>Repeats.</b> Copies and near-identical templates count once. That includes scripts in the real chats that send the same request over and over, such as one company's support bot.</li>
 <li><b>Comment bait.</b> Counted with a plain text rule, not AI: "comment" or similar, then a word in quotes or capitals, with an offer close by. All 40 matches checked on Instagram were real, and the rule misses some, so the true share is a little higher.</li>
-<li><b>Labelling.</b> Llama 3.3 70B sorted every text. News, opinion and posts not about using AI were left out of the charts.</li></ul>
+<li><b>Labelling.</b> Qwen 3.5 122B sorted every text by subject and by what was being made. Llama 3.3 70B sorted the requests and the help topics. News, opinion and posts not about using AI were left out of the charts.</li></ul>
 <h2>How far to trust it</h2>
-<ul><li><b>The labels are a model's, and the subjects are rough.</b> A person checked 200 random texts, 40 each from real chats, Google, Reddit, TikTok and Instagram, without seeing the model's answers. They agreed on the subject only 52% of the time, so treat subject shares as a rough guide. They agreed on whether a picture or video was being made 82% of the time. The model found 45 such texts and the person found 72, so the picture and video shares are probably too low. Separately, a second AI labelled 180 texts without seeing the first one's answers. They agreed on the theme 76% of the time and on image or video 88% of the time. For the requests and the help topics, an AI spot check of 50 from each found about 4 in 5 fitted.</li>
+<ul><li><b>I checked 200 random labels myself,</b> without seeing the AI's answers. On the first try we agreed on picture or video 82% of the time, and the AI missed many: it found 45 where I found 72. I rewrote its instructions, changed the model and relabelled everything. On the same 200 texts we now agree on 90%, and it finds 62. That score is a little flattering, because I had already seen where it went wrong. A check on 100 new texts comes next.</li>
+<li><b>Subjects are only a rough guide.</b> We agreed on just 52% of them in that check, and better instructions barely helped. That's why this page ranks subjects instead of giving percentages. For the requests and the help topics, an AI spot check of 50 from each found about 4 in 5 fitted.</li>
+<li><b>I chose the searches.</b> Many contain the word "prompt", which favours people sharing or selling prompts over people describing how they use AI.</li>
 <li><b>WildChat isn't all of ChatGPT.</b> Its users came to a free research chatbot, it ends in April 2025 and it has little image use by design.</li>
 <li><b>Search results aren't a random sample</b> of what's on a platform. They're what its search chose to show.</li>
-<li><b>Small groups are rough.</b> TikTok's ChatGPT-only figure rests on 128 posts.</li></ul>
+<li><b>Small groups are rough.</b> TikTok's ChatGPT-only figure without "prompt" rests on {split['TikTok', False][1]} posts.</li></ul>
 <p><a href="data.json">Download the figures (JSON)</a></p>
 <script>
 const $=i=>document.getElementById(i),real={real};
