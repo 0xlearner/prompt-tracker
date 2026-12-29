@@ -254,11 +254,11 @@ const show=()=>document.querySelectorAll('.topic').forEach(x=>x.hidden=x.dataset
     return page("What people show off, ask and get stuck on with AI", "Posts and searches about AI compared with real ChatGPT conversations.", "index.html", body)
 
 
-ACTORS = [  # slug, name, unit, list price, max rows the settings allowed, public
-    ("reddit-scraper", "Reddit", "posts and comments", "$1.00 posts, $0.40 comments", 700 + 5550 + 2350 + 3900 + 1950, True),
-    ("instagram-scraper", "Instagram", "posts", "$0.40", 500 + 5900 + 1950, False),
-    ("facebook-scraper", "Facebook", "posts", "$1.50", 500 + 1450, False),
-    ("tiktok-scraper", "TikTok", "videos", "$0.18 ($0.25 from 3 January 2027)", 2500 + 1400, True)]
+ACTORS = [  # slug, name, unit, list price, max rows the settings allowed
+    ("reddit-scraper", "Reddit", "posts and comments", "$1.00 posts, $0.40 comments", 700 + 5550 + 2350 + 3900 + 1950),
+    ("instagram-scraper", "Instagram", "posts", "$0.40", 500 + 5900 + 1950),
+    ("facebook-scraper", "Facebook", "posts", "$1.50", 500 + 1450),
+    ("tiktok-scraper", "TikTok", "videos", "$0.18 ($0.25 from 3 January 2027)", 2500 + 1400)]
 
 
 def actors(d):
@@ -269,13 +269,13 @@ def actors(d):
         mine = [r for r in runs if r["actor"] == slug]
         agg[slug] = {k: sum(r[k] for r in mine) for k in ("items", "secs", "list_price_usd")} | {"runs": len(mine)}
     speed = {s: a["items"] / a["secs"] * 60 for s, a in agg.items()}
-    link = lambda s, name, pub: f'<a href="https://apify.com/nextgensda/{s}">{name}</a>' if pub else f"{name} <small>(not released yet)</small>"
-    rows = "".join(f"<tr><td>{link(s, name, pub)}</td><td class=n>{agg[s]['runs']}</td><td class=n>{agg[s]['items']:,}</td>"
-                   f"<td>{price}</td><td class=n>${agg[s]['list_price_usd']:.2f}</td></tr>" for s, name, _, price, _, pub in ACTORS)
+    rows = "".join(f'<tr><td><a href="https://apify.com/nextgensda/{s}">{name}</a></td>'
+                   f"<td class=n>{agg[s]['runs']}</td><td class=n>{agg[s]['items']:,}</td>"
+                   f"<td>{price}</td><td class=n>${agg[s]['list_price_usd']:.2f}</td></tr>" for s, name, _, price, _ in ACTORS)
     fast = max(speed.values())
     sbars = "".join(f"<div>{name}</div>" + bar(speed[s] / fast * 74, f"<b>{speed[s]:,.0f}</b> <small>per minute</small>", tip=f"{agg[s]['items']:,} {unit} in {agg[s]['secs'] / 60:.0f} run-minutes")
                     for s, name, unit, *_ in sorted(ACTORS, key=lambda a: -speed[a[0]]))
-    cover = sorted(((agg[s]["items"] / cap, name, agg[s]["items"], cap) for s, name, _, _, cap, _ in ACTORS), reverse=True)
+    cover = sorted(((agg[s]["items"] / cap, name, agg[s]["items"], cap) for s, name, _, _, cap in ACTORS), reverse=True)
     cbars = "".join(f"<div>{name}</div>" + bar(c * 74, f"<b>{c:.0%}</b> <small>{k:,} of {cap:,}</small>", tip=f"{name}: {k:,} of {cap:,}") for c, name, k, cap in cover)
     serp = [r for r in runs if r["job"].startswith("google_serp")]
     suggest = sum(r["list_price_usd"] for r in runs if r["job"] in ("google", "google_suggest"))
@@ -288,7 +288,7 @@ def actors(d):
 <p><b>I built all five</b>, so read this as a maker's log rather than an independent review. The weak spots are here too.</p>
 <h2>Price</h2>
 <div class=card><table><thead><tr><th>Scraper</th><th class=n>Runs</th><th class=n>Items</th><th>Price per 1,000</th><th class=n>Total</th></tr></thead><tbody>{rows}</tbody></table></div>
-<p class=note>Store prices on 24 December 2026, plus a $0.001 start fee per run. Prices for unreleased scrapers may change.</p>
+<p class=note>Store prices on 24 December 2026, plus a $0.001 start fee per run.</p>
 <h2>Speed</h2>
 <div class=card><h3>Items per minute of run time</h3><p class=note>Averaged over the runs in the table, at default speed settings.</p><div class=bars>{sbars}</div></div>
 <p>I ran jobs side by side, so the wait was shorter than these numbers suggest. The longest single run, on TikTok, took 26 minutes because it was stuck on a slow proxy.</p>

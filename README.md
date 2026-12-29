@@ -2,7 +2,10 @@
 
 What prompts do people share, search for and sell, and how does that differ from what they
 actually ask AI? Collected with [Apify](https://apify.com/nextgensda) actors built by this
-project's author, stored as Delta tables in Databricks.
+project's author ([Reddit](https://apify.com/nextgensda/reddit-scraper),
+[Instagram](https://apify.com/nextgensda/instagram-scraper), [TikTok](https://apify.com/nextgensda/tiktok-scraper),
+[Facebook](https://apify.com/nextgensda/facebook-scraper) and [chromint](https://apify.com/nextgensda/chromint-mcp)
+for Google), stored as Delta tables in Databricks.
 
 Status: first full run (December 2026). Labels are model-generated. I personally checked 100 random labels without
 seeing the model's answers, and we agreed on whether a picture or video is being made for 91% (likely range 84% to 95%).
@@ -56,10 +59,10 @@ If agreement is low, change the prompt in `sql/02_classify.sql.tmpl`, relabel, a
 
 ## Reports
 
-`docs/` holds two static pages, ready for GitHub Pages (branch `main`, folder `/docs`):
+`docs/` holds two static pages, served by GitHub Pages:
 
-- `docs/index.html`: what people post and search about AI, compared with real ChatGPT chats
-- `docs/actors.html`: price, speed and yield of the scrapers used
+- [What people ask AI](https://0xlearner.github.io/prompt-tracker/) (`docs/index.html`): what people post and search about AI, compared with real ChatGPT chats
+- [How the scrapers did](https://0xlearner.github.io/prompt-tracker/actors.html) (`docs/actors.html`): price, speed and yield of the scrapers used
 
 `python3 tools/build_reports.py --refresh` pulls new figures and rebuilds both. The written findings, dates and check
 results in `tools/build_reports.py` are fixed text, so review them after a refresh.
